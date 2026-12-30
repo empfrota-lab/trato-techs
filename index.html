@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Trato Techs</title>
+<meta name="claude:search" content="Trato Techs, protótipo de aplicativo web por assinatura de planejamento de marketing para pequenos negócios, que abre no computador e no celular. O dono segue uma trilha de 12 meses com ferramentas guiadas passo a passo (diagnóstico, estratégia, plano tático, execução e medição), exemplos em forma de história e um assistente de IA. Visual em branco e verde com cores por fase.">
+<meta name="theme-color" content="#00a862">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#eaf5ef);--mute:light-dark(#5b6168,#9fb3a8);--line:light-dark(#e3e7e5,#1d3328);--mist:light-dark(#eafaf2,#0d2419);--card:light-dark(#ffffff,#0b1c13);--g:#00a862;--gd:light-dark(#00804a,#3fd08f);--warn:light-dark(#b3261e,#ff8a80);--amb:light-dark(#8a5a00,#ffcc66)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}html{scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom,0)}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0 0 .4em}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.05}
+h2{font-size:clamp(22px,2.6vw,30px)}
+h3{font-size:19px}
+p{margin:0 0 .8em;max-width:68ch}
+a{color:var(--gd)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 16px;font-weight:600}
+button.pri{background:var(--g);border-color:var(--g);color:#fff}
+button.pri:hover{background:#00924f}
+button:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+input,select,textarea{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:8px 12px;width:100%}
+textarea{min-height:120px;resize:vertical}
+label{font-size:14px;color:var(--mute);display:block;margin-bottom:4px}
+.wrap{max-width:1240px;margin:0 auto;padding-left:max(16px,4vw,env(safe-area-inset-left,0px));padding-right:max(16px,4vw,env(safe-area-inset-right,0px))}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:20px;min-height:64px}
+.bkbar{padding-top:14px}.bk2{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--g);background:var(--g);color:#fff;border-radius:99px;padding:8px 18px;font-weight:700;font-size:16px;min-height:44px;cursor:pointer}.bk2:hover{filter:brightness(1.08)}
+.bk{display:inline-flex;align-items:center;gap:2px;border:0;background:none;color:var(--mute);border-radius:8px;padding:6px 8px 6px 2px;font-weight:500;font-size:14px;min-height:40px;cursor:pointer;margin-right:-10px}.bk:hover{color:var(--g);background:var(--mist)}@media(max-width:600px){.bk span{display:none}.bk{padding:8px}}
+.logo{font-family:"Space Grotesk";font-weight:600;font-size:24px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.logo span{display:grid;line-height:1.05}.logo small{font:500 12px Inter,sans-serif;color:var(--mute)}
+.logo i{width:26px;height:26px;border-radius:7px;background:var(--g);display:inline-block;position:relative}
+.logo i::after{content:"";position:absolute;inset:7px 6px 7px 6px;border-left:3px solid #fff;border-bottom:3px solid #fff;transform:skewX(-12deg)}
+nav.main{display:flex;gap:2px;margin-left:auto;flex-wrap:nowrap}
+@media(max-width:1100px){.logo small{display:none}}
+nav.main a{text-decoration:none;color:var(--mute);font-weight:500;padding:10px 14px;border-radius:10px}
+nav.main a[aria-current=page]{color:var(--ink);background:var(--mist)}
+.who{display:none}
+nav.tabs{display:none}
+@media(max-width:760px){nav.main,.who{display:none}nav.tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;bottom:0;left:0;right:0;z-index:6;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0)}nav.tabs a{text-align:center;padding:8px 0 10px;font-size:13px;color:var(--mute);text-decoration:none;display:grid;justify-items:center;gap:2px}nav.tabs a[aria-current=page]{color:var(--gd);font-weight:600}nav.tabs svg{width:22px;height:22px}body{padding-bottom:76px}}
+.band{padding-block:clamp(24px,4vw,52px)}
+.hero{background:transparent;color:#fff;padding-inline:max(16px,4vw);padding-block:clamp(16px,3vw,32px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center;background:var(--g);border-radius:28px;padding:clamp(24px,4vw,52px);max-width:1240px;box-shadow:0 24px 50px -30px rgba(0,90,45,.6)}
+.hero p{color:#e8fff3}
+.hero .kick{display:inline-flex;flex-wrap:wrap;align-items:center;gap:6px 12px;background:#fff;color:#006b3f;border-radius:16px;padding:10px 18px;margin-bottom:18px;box-shadow:0 10px 24px -14px rgba(0,0,0,.45)}.hero .kick b{font:700 22px/1.1 "Space Grotesk",sans-serif;color:#00a862}.hero .kick span{font:700 16px/1.2 Inter,sans-serif;padding-left:12px;border-left:2px solid #bfe8d3}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.track{background:#fff;color:#0b0b10;border-radius:16px;padding:20px;box-shadow:0 18px 40px -20px rgba(0,40,20,.55)}
+.track h3{font-size:16px;margin-bottom:14px;color:#0b0b10}
+.ph{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #edf1ef;text-decoration:none;color:inherit}
+.ph:first-of-type{border-top:0}
+.dot{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:600;background:#eafaf2;color:#00804a}
+.dot.ok{background:#00a862;color:#fff}
+.bar{height:8px;border-radius:5px;background:#e9eeec;overflow:hidden;margin-top:5px}
+.bar b{display:block;height:100%;background:#00a862;border-radius:5px}
+.ph small{font-size:13px;color:#5b6168}
+.big{font-family:"Space Grotesk";font-size:clamp(40px,6vw,64px);line-height:1;font-weight:600}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:8px}
+.card .meta{font-size:13px;color:var(--mute)}
+.card .act{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;font-size:13px;border-radius:999px;padding:2px 10px;background:var(--mist);color:var(--gd);font-weight:500}
+.tag.lock{background:light-dark(#f2f2f4,#1a2a22);color:var(--mute)}
+.tag.done{background:var(--g);color:#fff}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.figs div{padding:16px 12px;border-left:1px solid var(--line)}
+.figs div:first-child{border-left:0}
+.figs b{display:block;font-family:"Space Grotesk";font-size:28px;font-weight:600}
+.figs span{font-size:14px;color:var(--mute)}
+.phase{margin-top:28px}
+.phase h2{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.phase h2 small{font-family:Inter;font-size:15px;color:var(--mute);font-weight:400}
+.mist{background:var(--mist)}
+.two{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.steps{list-style:none;padding:0;margin:0 0 12px}
+.steps li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.steps input{width:22px;height:22px;min-height:0;margin-top:2px;accent-color:var(--g);flex:none}
+.ai{border:1px solid var(--g);border-radius:14px;padding:16px;background:var(--mist)}
+.ai .out{white-space:pre-wrap;font-size:15px;max-height:420px;overflow:auto;margin-top:10px}
+.note{font-size:13px;color:var(--mute)}
+.calc{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:12px}
+.res{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,140px),1fr));gap:10px;margin-top:14px}
+.res div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.res b{font-family:"Space Grotesk";font-size:24px;display:block}
+.good{color:var(--gd)}.bad{color:var(--warn)}.mid{color:var(--amb)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:500}
+td input{min-height:40px;padding:6px 8px}
+.scroll{overflow-x:auto}
+.price{font-family:"Space Grotesk";font-size:22px;font-weight:600}
+.cart{position:sticky;top:80px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;padding:3px;gap:3px;flex-wrap:wrap}
+.seg button{border:0;min-height:40px;background:transparent}
+.seg button[aria-pressed=true]{background:var(--g);color:#fff}
+.chat{display:flex;flex-direction:column;gap:10px;min-height:280px}
+.msg{padding:12px 14px;border-radius:14px;max-width:85%;white-space:pre-wrap}
+.msg.u{align-self:flex-end;background:var(--g);color:#fff}
+.msg.a{align-self:flex-start;background:var(--mist)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.chips button{font-weight:500;font-size:14px;min-height:40px;border-radius:999px}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0}
+.flow div{background:var(--mist);border-radius:10px;padding:10px;font-size:14px}
+.flow b{display:block;font-family:"Space Grotesk"}
+@media(max-width:600px){.flow{grid-template-columns:minmax(0,1fr)}}
+.exb{margin-top:32px;padding:20px;border-radius:16px;background:var(--mist)}.exb .grid{margin-top:12px}.exl{margin:0;padding-left:18px;font-size:15px}.exl li{margin-bottom:6px}
+.phb{--pc:#00a862;margin-top:22px;border:2px solid var(--pc);border-radius:18px;overflow:hidden;background:var(--card)}
+.phb>.grid,.phb>.exm{padding:0 18px 18px}
+.phh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--pc);color:#fff;padding:16px 18px;margin-bottom:18px}
+.phh h2{margin:0;color:#fff}
+.phn{width:46px;height:46px;border-radius:12px;background:#fff;color:var(--pc);display:grid;place-items:center;font:600 24px "Space Grotesk",sans-serif}
+.phq{margin:2px 0 0;color:#fff;opacity:.9;font-size:15px}
+.phs{font-size:14px;font-weight:600;white-space:nowrap}
+.blkp{grid-column:1/-1;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:rgba(255,255,255,.14);border-radius:12px;padding:10px 12px}
+.blkp s{opacity:.8}.blkp .price{color:#fff}
+.blkp .off{background:#fff;color:var(--pc);border-radius:999px;padding:2px 10px;font-weight:600;font-size:14px}
+.blkp button{background:#fff;color:var(--pc);border-color:#fff}
+.blkp .tag{background:#fff;color:var(--pc)}
+.phb .card{border-color:color-mix(in srgb,var(--pc) 30%,var(--line))}
+.exm{border-top:1px solid var(--line);padding-top:16px!important}
+.exm:first-of-type{border-top:0}
+.exm h4{margin:0 0 6px;font:600 16px Inter,sans-serif}
+@media(max-width:600px){.phh{grid-template-columns:auto minmax(0,1fr)}.phs{grid-column:2}}
+.phnav{display:flex;gap:8px;margin-top:14px;padding-bottom:4px}
+.phnav a{flex:none;text-decoration:none;color:var(--ink);border:2px solid var(--pc,var(--line));border-radius:999px;padding:10px 14px;font-size:15px;background:var(--card)}
+.phnav b{color:var(--pc)}
+.cq{font-weight:600;font-size:16px;margin:0}
+.cd{font-size:15px;margin:0;color:var(--ink)}
+.cr{font-size:14px;margin:0;color:var(--mute)}
+button.lnk{border:0;background:none;color:var(--gd);text-decoration:underline;padding:0 6px;font-weight:500}
+.expl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin:14px 0 20px}
+.expl div{background:var(--mist);border-radius:12px;padding:14px}
+.expl p{margin:4px 0 0;font-size:15px}
+.exq{font-size:17px;font-weight:600;color:var(--pc);margin:0 0 12px}
+.story{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.story>div{border:1px solid var(--line);border-radius:12px;padding:14px;background:var(--card)}
+.story p{margin:4px 0 0;font-size:15px}
+.story .win{background:color-mix(in srgb,var(--pc) 12%,var(--card));border-color:var(--pc)}
+.exm{padding-bottom:22px!important}
+.slim{padding-top:20px}
+.ttl{margin-bottom:14px}.ttl h1{margin-bottom:4px}.ttl p{margin:0}
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);gap:20px;align-items:start}
+.side{position:sticky;top:80px;display:grid;gap:6px}
+.side a{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink);border:2px solid transparent}
+.side a:hover{background:var(--mist)}
+.side a b{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 15%,var(--card));color:var(--pc);font:600 18px "Space Grotesk",sans-serif}
+.side a span{display:grid;font-weight:600;line-height:1.25}
+.side a small{font-weight:400;font-size:13px;color:var(--mute)}
+.side a[aria-current=page]{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 8%,var(--card))}
+.side a[aria-current=page] b{background:var(--pc);color:#fff}
+.pane .phb{margin-top:0}
+@media(max-width:900px){.shell{grid-template-columns:minmax(0,1fr)}.side{position:sticky;top:64px;z-index:3;display:flex;overflow-x:auto;background:var(--bg);padding:6px 0;margin:0 -4px}.side a{flex:none;grid-template-columns:30px auto;padding:6px 10px}.side a b{width:30px;height:30px;font-size:15px}.side a small{display:none}}
+.full{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--mist);border-radius:14px;padding:12px 16px;margin-bottom:18px}
+.tabs2{display:flex;gap:6px;padding:0 18px 14px;flex-wrap:nowrap}
+.tabs2 a{flex:none;text-decoration:none;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:9px 14px;font-size:15px}
+.tabs2 a[aria-current=page]{background:var(--pc);border-color:var(--pc);color:#fff;font-weight:600}
+.pn{display:flex;justify-content:space-between;gap:12px;padding:0 18px 18px;flex-wrap:wrap}
+.pn a{text-decoration:none;font-weight:600;color:var(--pc);padding:10px 0}
+.cbar{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:7;display:flex;gap:14px;align-items:center;background:var(--ink);color:var(--bg);padding:8px 8px 8px 18px;border-radius:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);max-width:calc(100vw - 24px)}
+@media(max-width:760px){.cbar{bottom:84px}}
+.cartl{position:relative;display:grid;place-items:center;flex:none;width:46px;height:46px;border-radius:12px;color:var(--gd);background:var(--mist);text-decoration:none;margin-left:8px}.cartl[hidden]{display:none}.cartl[aria-current=page]{background:var(--g);color:#fff}.cartl .cn{position:absolute;top:-6px;right:-6px;background:var(--g);color:#fff;border:2px solid var(--bg);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font:600 12px Inter,sans-serif;padding:0 4px}
+@media(max-width:760px){.cartl{margin-left:auto}}
+.cg{border-left:4px solid var(--pc);padding:4px 0 10px 12px;margin-bottom:10px;display:grid;gap:6px}
+.hero h1{font-size:clamp(32px,4.6vw,52px)}
+.hero .track{padding:10px}
+.road{width:100%;height:auto;display:block}
+.road a{cursor:pointer}
+button.hw{background:#fff;color:#00804a;border-color:#fff}
+button.hg{background:transparent;color:#fff;border-color:#bff0d8}
+.resume{background:var(--mist);border-bottom:1px solid var(--line);padding:10px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:16px}
+.pain{border-left:4px solid var(--g);padding:4px 0 4px 16px}
+.blk{padding-inline:max(16px,4vw);padding-block:clamp(10px,1.6vw,18px)}
+.blk>.wrap{background:color-mix(in srgb,var(--ac) 5%,var(--bg));border:1px solid color-mix(in srgb,var(--ac) 22%,var(--line));border-top:6px solid var(--ac);border-radius:28px;padding:clamp(22px,3.6vw,44px);max-width:1240px;box-shadow:0 16px 36px -30px rgba(0,0,0,.35)}
+.eb{display:inline-block;font:700 15px/1 Inter,sans-serif;letter-spacing:.01em;color:#fff;background:var(--ac);padding:9px 16px;border-radius:99px;margin-bottom:12px;box-shadow:0 6px 14px -8px var(--ac)}
+.blk .pain{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--ac);border-radius:16px;padding:16px 18px}
+.blk .bt{border:1px solid var(--line)}
+.blk .faq{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px}
+.blk .cta{border-radius:20px}
+.story-band{padding-block:clamp(10px,1.6vw,18px)}
+.pain h3{font-size:20px}
+.how{background:var(--card);border-radius:16px;padding:20px;border:1px solid var(--line)}
+.hn{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--g);color:#fff;font:600 20px "Space Grotesk",sans-serif;margin-bottom:10px}
+.phg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:16px}
+.phg a{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:start;padding:16px;border-radius:14px;border:2px solid var(--pc);text-decoration:none;color:var(--ink);background:color-mix(in srgb,var(--pc) 6%,var(--card))}
+.phg a b{width:48px;height:48px;border-radius:12px;background:var(--pc);color:#fff;display:grid;place-items:center;font:600 24px "Space Grotesk",sans-serif}
+.phg strong{display:block;font:600 19px "Space Grotesk",sans-serif}
+.phg small{display:block;color:var(--mute);margin-top:4px}
+.story-band{background:transparent;color:#fff;padding-inline:max(16px,4vw)}.story-band .wrap{background:light-dark(#0b3d2a,#0a2a1d);border-radius:28px;padding:clamp(24px,4vw,52px);max-width:1240px}
+.story-band p{color:#dff5ea}.story-band .note{color:#a9cfbc}
+.story-band blockquote{margin:0;font:500 clamp(22px,2.6vw,30px)/1.3 "Space Grotesk",sans-serif;border-left:4px solid #00a862;padding-left:20px}
+.story-band cite{display:block;font:400 14px Inter,sans-serif;color:#a9cfbc;margin-top:12px;font-style:normal}
+.faq{border-bottom:1px solid var(--line);padding:12px 0}
+.faq summary{cursor:pointer;font-weight:600;min-height:28px}
+.faq p{margin:8px 0 0}
+.cta{background:var(--g);color:#fff;border-radius:18px;padding:24px}
+.cta p{color:#e8fff3}
+.cta button{background:#fff;color:#00804a;border-color:#fff}
+.hero2{background:var(--bg)}
+.hero2 .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:40px;align-items:center}
+@media(max-width:900px){.hero2 .wrap{grid-template-columns:minmax(0,1fr)}}
+.kick2{color:var(--gd);font-weight:600;margin-bottom:10px}
+.hero2 h1{font-size:clamp(32px,4.4vw,50px)}
+.lead{font-size:18px;color:var(--mute)}
+button.big2{min-height:52px;padding:0 22px;font-size:17px}
+button.ghost{background:transparent;border-color:var(--line)}
+.friction{font-size:14px;color:var(--mute);margin-top:12px}
+.device{border-radius:16px;background:#fff;color:#0b0b10;box-shadow:0 30px 60px -25px rgba(0,60,30,.45),0 0 0 1px #e3e7e5;overflow:hidden}
+.dbar{display:flex;gap:6px;align-items:center;padding:10px 12px;background:#f3f6f4;border-bottom:1px solid #e3e7e5;font-size:13px;color:#5b6168}
+.dbar i{width:10px;height:10px;border-radius:50%;background:#d5dbd8}.dbar span{margin-left:8px;font-weight:600}
+.dbody{display:grid;grid-template-columns:150px minmax(0,1fr);min-height:300px}
+.dside{border-right:1px solid #edf1ef;padding:10px;display:grid;gap:4px;align-content:start}
+.dside div{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;padding:6px;border-radius:8px}
+.dside b{width:22px;height:22px;border-radius:6px;display:grid;place-items:center;background:color-mix(in srgb,var(--pc) 15%,#fff);color:var(--pc);font-size:12px}
+.dside .on{background:color-mix(in srgb,var(--pc) 10%,#fff);outline:2px solid var(--pc)}.dside .on b{background:var(--pc);color:#fff}
+.dmain{padding:12px;display:grid;gap:10px;align-content:start}
+.dhead{background:var(--pc);color:#fff;border-radius:10px;padding:8px 12px;font:600 15px "Space Grotesk",sans-serif}
+.dcard{border:1px solid #e3e7e5;border-radius:10px;padding:12px;display:grid;gap:4px;font-size:14px}
+.dcard strong{font:600 16px "Space Grotesk",sans-serif}.dcard em{font-style:normal;font-weight:600}.dsimple{color:#5b6168;font-size:13px}
+.dai{background:#eafaf2;border:1px solid #00a862;border-radius:10px;padding:10px 12px;font-size:13px}
+.dai span{display:block;font-weight:700;color:#00804a;margin-bottom:2px}
+@media(max-width:600px){.dbody{grid-template-columns:minmax(0,1fr)}.dside{display:none}}
+.cred{border-block:1px solid var(--line);padding:14px 0}
+.cred .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:center;font-size:15px;color:var(--mute)}
+.cred b{font:600 17px "Space Grotesk",sans-serif;color:var(--ink)}
+.cred .crt{flex-basis:100%;text-align:center;font-size:16px}.cred .crt strong{color:var(--gd)}
+.bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:16px}
+.bt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px}
+.bt p{font-size:15px}
+.b1{grid-column:span 4}.b2{grid-column:span 2;background:var(--g);color:#fff;border-color:var(--g)}.b2 p{color:#e8fff3}.b2 .lnk{color:#fff;padding:0}
+.b3,.b4,.b5{grid-column:span 2}
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}.bt{grid-column:auto!important}}
+.mini{border:1px solid var(--line);border-left:4px solid #d9480f;border-radius:12px;padding:12px;display:grid;gap:4px;font-size:14px;max-width:460px}
+.mini strong{font:600 16px "Space Grotesk",sans-serif}.mini em{font-style:normal;font-weight:600}.mini span{color:var(--mute)}
+.bub{display:inline-block;background:var(--g);color:#fff;border-radius:14px 14px 4px 14px;padding:8px 12px;font-size:14px}
+.porte{display:grid;gap:6px}
+.plab{font-weight:600;font-size:15px}.plab small{font-weight:400;color:var(--mute)}
+.seg2{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.seg2 button{display:grid;gap:2px;text-align:left;padding:8px 12px;min-height:56px;border-radius:12px}
+.seg2 button b{font-size:16px}.seg2 button small{font-weight:400;font-size:13px;color:var(--mute)}
+.seg2 button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}.seg2 button[aria-pressed=true] small{color:#e8fff3}
+@media(max-width:600px){.seg2{grid-template-columns:minmax(0,1fr)}}
+.locked{background:light-dark(#f7f8f8,#0d1a14)}
+.lk{display:inline-flex;gap:6px;align-items:center;color:var(--mute);font-size:14px;font-weight:600}
+.months{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px;margin-top:16px}
+.months a{display:grid;gap:4px;padding:14px;border-radius:14px;border-top:5px solid var(--pc);background:var(--card);border-inline:1px solid var(--line);border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+.months b{color:var(--pc);font:600 15px "Space Grotesk",sans-serif}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px;margin-top:20px}
+.plan{border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px;background:var(--card)}
+.plan.hi{border:2px solid var(--g);box-shadow:0 20px 40px -24px rgba(0,120,60,.5)}
+.plan .tag{align-self:flex-start}.plan h2{margin:0}.plan ul{flex:1}
+.how{background:color-mix(in srgb,var(--pc) 7%,var(--bg));border-radius:12px;padding:12px 16px;margin:10px 0}
+.how ol{margin:6px 0 0;padding-left:20px}.how li{margin:4px 0}
+.exr{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;margin:0 0 12px}.exr summary{cursor:pointer;font-weight:600;color:var(--pc)}
+.exa{white-space:pre-wrap;margin:6px 0 0;font-size:15px}
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px;margin:10px 0}
+.cf{display:grid;gap:4px;font-size:14px}.cf span{color:var(--mute)}.cf input{width:100%}
+.ct{width:100%;border-collapse:collapse;margin-top:12px;font-size:15px}.ct th,.ct td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+.fun{display:grid;gap:8px;margin-top:12px}.fr{position:relative;border:1px solid var(--line);border-radius:10px;overflow:hidden;min-height:52px}
+.fb{position:absolute;inset:0 auto 0 0;background:color-mix(in srgb,var(--pc,var(--g)) 22%,transparent)}
+.fl{position:relative;padding:8px 12px;display:grid}.fl span{font-size:14px;color:var(--mute)}
+.fr.hole{border:2px solid var(--warn)}.fr.hole .fb{background:color-mix(in srgb,var(--warn) 22%,transparent)}
+.pdfb{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding:16px;border-radius:14px;border:1px solid color-mix(in srgb,var(--pc) 35%,var(--line));background:color-mix(in srgb,var(--pc) 7%,var(--bg))}.pdfb span{display:block;font-size:14px;color:var(--mute)}
+.tbox{border:2px solid var(--pc);border-radius:14px;padding:14px;margin-top:14px;background:var(--bg)}
+.wz{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px;scroll-margin-top:90px}
+.wz button{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 14px 6px 6px;font-weight:600}
+.wz button span{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--mist);color:var(--ink);font-size:13px}
+.wz button.ok span{background:var(--pc);color:#fff}
+.wz button.on{border-color:var(--pc);box-shadow:0 0 0 2px var(--pc) inset}
+.wnav{justify-content:space-between;margin-top:16px;border-top:1px solid var(--line);padding-top:14px}
+.sofar,.rsl{border:1px dashed var(--line);border-radius:14px;padding:16px;margin-top:14px;background:var(--bg)}
+.rsl{border:2px solid var(--pc);border-style:solid}
+.rsl small,.next small{color:var(--pc);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}
+.shi{border-top:1px solid var(--line);padding:10px 0}.shi p{margin:4px 0 0;white-space:pre-wrap}
+.next{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px;margin-top:18px;padding:18px;border-radius:16px;background:color-mix(in srgb,var(--pc) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--pc) 30%,var(--line))}
+.next p{margin:4px 0 0}
+@media print{header,footer,nav,.tabs,.noprint,.wz,.back,.expl,.row,.cq{display:none!important}.rsl{border:0}}
+.stp{border:1px solid var(--line);border-left:5px solid var(--pc);border-radius:14px;padding:16px;margin-top:14px;background:var(--card)}
+.sh{display:flex;gap:12px;align-items:flex-start;margin-bottom:10px}
+.sh>span{flex:none;width:36px;height:36px;border-radius:50%;background:var(--pc);color:#fff;display:grid;place-items:center;font:600 18px "Space Grotesk",sans-serif}
+.sh small{color:var(--mute)}.sh h3{margin:2px 0 0}
+.stp .out{white-space:pre-wrap;font-size:15px;margin-top:10px;background:var(--mist);border-radius:10px;padding:0 12px}
+.stp .out:not(:empty){padding:12px}
+nav.main a.np{color:var(--gd);font-weight:600}
+@media(max-width:760px){nav.tabs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.back{text-decoration:none;font-size:15px;display:inline-block;margin-bottom:12px}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:12px;z-index:9;display:none;max-width:90vw}
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.sample{font-size:13px;color:var(--mute);margin-top:8px}
+.hero .sample{color:#d4ffe9}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <button id="bk" class="bk" type="button" aria-label="Voltar para a tela anterior"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg><span>Voltar</span></button>
+  <a class="logo" href="#inicio"><i></i><span>Trato Techs<small>Planejamento Estratégico de Marketing</small></span></a>
+  <nav class="main" aria-label="Seções">
+    <a href="#inicio">Início</a><a href="#trilha">Minha trilha</a><a href="#exemplos">Exemplos</a><a href="#assistente">Assistente IA</a><a href="#planos" class="np">Planos</a>
+  </nav>
+</div></header>
+
+<main id="app"><div class="wrap band"><p>Carregando o app…</p></div></main>
+
+<footer class="band"><div class="wrap">
+  <p>Versão de teste do app Trato Techs. O assistente de IA, o login e o pagamento entram na versão final. Os dados ficam salvos só neste navegador.</p>
+  <p class="note">Versão de 30/12, 16h55.</p>
+  <p>Para usar como aplicativo no celular: abra o link no navegador e escolha "Adicionar à tela inicial" (Android: menu ⋮; iPhone: botão Compartilhar).</p>
+</div></footer>
+
+<nav class="tabs" aria-label="Abas">
+  <a href="#inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+  <a href="#trilha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19l5-6 4 3 7-9"/><circle cx="20" cy="7" r="1.5"/></svg>Trilha</a>
+  <a href="#exemplos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Exemplos</a>
+  <a href="#assistente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v11H9l-5 4z"/><path d="M9 10h6"/></svg>IA</a>
+  <a href="#planos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18"/></svg>Planos</a>
+</nav>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const RATE={P:110,M:160,G:225},DISC=.15,PORTE={P:'Pequeno',M:'Médio',G:'Grande'};
+const SMALL=new Set(['de','da','do','das','dos','e','em','por','com','to','a','o','para']);
+const tc=t=>t.replace(/(^|[\s(])(\p{Ll}[\p{L}-]*)/gu,(x,y,w,i)=>i>0&&SMALL.has(w)?x:y+w[0].toUpperCase()+w.slice(1));
+const PH=[
+ {id:'d',c:'#1c64d9',n:'Diagnóstico',q:'Onde estamos?',t:'Entender o mercado, o cliente e a própria empresa antes de decidir.'},
+ {id:'e',g:'a',c:'#00995a',n:'Estratégia',q:'Onde vamos jogar e como vencer?',t:'Escolher onde competir, para quem e com qual diferencial.'},
+ {id:'t',c:'#d9480f',n:'Plano Tático',q:'O que vamos fazer?',t:'Transformar a estratégia em ações de marketing e vendas.'},
+ {id:'x',g:'a',c:'#c2255c',n:'Execução',q:'Como garantir que acontece?',t:'Metas, donos e rotina para o plano sair do papel.'},
+ {id:'m',g:'a',c:'#0b7285',n:'Medição',q:'Está funcionando?',t:'Medir resultados e corrigir o rumo a cada trimestre.'},
+ {id:'f',g:'a',c:'#6741d9',n:'Camada Financeira',q:'Quanto custa e quanto retorna?',t:'Custo, retorno e orçamento; serve a todas as fases.'},
+ {id:'a',c:'#495057',n:'Acompanhamento',q:'Quem caminha junto depois?',t:'A consultora acompanha a implantação mês a mês.'}];
+// [código, fase, nome, entregável, hP, hM, hG, básico, o que é, passos]
+// [código, fase, nome, hP, hM, hG, básico, pergunta, em palavras simples, quando usar, o que você recebe, passos]
+const M=[
+['D1','d','PESTEL',4,8,14,0,'O que está mudando no mundo lá fora que pode ajudar ou atrapalhar o meu negócio?','É olhar pela janela antes de sair de casa. Você confere seis coisas que estão fora do seu controle: governo, economia, comportamento das pessoas, tecnologia, meio ambiente e leis. Depois escolhe as poucas que mais mexem com o seu negócio.','Quando você sente que "o mercado mudou" e não sabe dizer o quê, ou antes de investir dinheiro numa novidade.','Uma lista curta com as mudanças que mais afetam o seu negócio e o que fazer com cada uma.',['Anotar o que está mudando em cada um dos seis assuntos (a IA sugere ideias para o seu ramo)','Dar uma nota: isso me afeta muito, pouco ou nada?','Ficar só com as 3 a 5 mudanças mais importantes e decidir o que fazer']],
+['D2','d','Cinco Forças de Porter',4,8,14,0,'Meu ramo é fácil ou difícil de ganhar dinheiro? Quem aperta a minha margem?','Imagine o seu lucro como um bolo. Cinco "forças" querem um pedaço: os concorrentes, quem pode abrir um negócio igual, produtos que substituem o seu, clientes que pechincham e fornecedores que sobem preço. Você descobre quem está comendo mais.','Antes de abrir uma filial, entrar num ramo novo, ou quando o lucro cai sem você entender por quê.','Um termômetro de 1 a 5 para cada força, mostrando onde você precisa se proteger.',['Dar nota de 1 a 5 para cada força','Escrever o porquê de cada nota, com um exemplo real','Decidir como se proteger da força mais forte']],
+['D3','d','3C: Cliente, Concorrente, Companhia',3,6,10,1,'O que o meu cliente quer, o que os concorrentes oferecem e no que eu sou melhor?','São três fotos lado a lado: quem compra de você, quem disputa esse cliente com você e a sua própria empresa. Onde o desejo do cliente encontra uma força sua que o concorrente não tem, está a sua oportunidade.','É o primeiro passo de qualquer plano. Use também quando não souber explicar por que alguém deveria comprar de você.','Um quadro de uma página com as três fotos e o espaço onde você pode ganhar.',['Descrever o seu cliente: quem é, o que quer, o que o incomoda','Listar 3 a 5 concorrentes e o que cada um faz bem','Anotar as suas forças e os seus limites, com sinceridade']],
+['D4','d','Cadeia de Valor',4,10,18,0,'Em que parte do meu negócio eu gasto mais e onde as coisas travam?','É seguir o caminho do seu produto, da compra da matéria-prima até o cliente satisfeito, e anotar quanto custa e quanto tempo leva cada etapa. É como achar o cano que está vazando na casa.','Quando o dinheiro some e você não sabe para onde, ou quando o cliente reclama de demora.','O desenho do caminho do seu produto, com o custo de cada etapa e os pontos que travam.',['Desenhar as etapas, da compra ao pós-venda','Anotar o custo e o tempo de cada uma','Marcar onde trava e onde dá para melhorar']],
+['D5','d','VRIO',3,6,10,0,'O que eu tenho que o concorrente não consegue copiar fácil?','É um teste com quatro perguntas para cada coisa boa que você tem (uma receita, um ponto, uma equipe): vale dinheiro? É raro? É difícil de copiar? Você aproveita bem? Só o que passa nas quatro é vantagem de verdade.','Quando você precisa decidir onde investir: no que te diferencia de verdade, e não no que qualquer um copia.','Uma tabela mostrando quais vantagens são duradouras, quais são passageiras e quais você está desperdiçando.',['Listar o que a empresa tem de bom','Responder as quatro perguntas para cada item','Separar o que proteger, o que melhorar e o que aproveitar melhor']],
+['D6','d','Jobs to Be Done (Entrevistas)',10,20,36,1,'Por que, de verdade, o cliente me escolhe?','Ninguém compra uma furadeira porque quer uma furadeira: quer um furo na parede para pendurar o quadro da família. Esta ferramenta descobre esse "porquê de verdade" conversando com clientes reais.','Quando as vendas param e você não sabe o motivo, ou antes de criar um produto novo.','O resumo do que os clientes realmente querem resolver, com as palavras deles.',['Marcar conversas de 30 minutos com 6 a 10 clientes recentes','Gravar (com autorização); a IA transcreve e resume','Montar o mapa: o que o cliente quer resolver, o que o incomoda e o que o deixa feliz']],
+['D7','d','SWOT Cruzada (TOWS)',3,6,10,1,'Juntando tudo o que descobri, quais caminhos eu tenho?','Você lista suas forças, fraquezas, oportunidades e ameaças, como numa SWOT comum. O pulo do gato é cruzar: "com esta força, aproveito esta oportunidade". É daí que saem as ideias de estratégia, e não só uma lista bonita.','Ao final do diagnóstico, para transformar tudo o que você levantou em opções de ação.','De 4 a 8 caminhos possíveis para o negócio, prontos para escolher na fase de Estratégia.',['Preencher os quatro quadros','Cruzar os quadros dois a dois','Escrever de 4 a 8 caminhos concretos']],
+['E1','e','Playing to Win',8,16,28,1,'Qual é o meu jogo e como eu vou ganhar?','São cinco perguntas em sequência, como um funil de decisões: aonde quero chegar, para quem vou vender, por que vão me escolher, o que preciso saber fazer e como vou acompanhar. Cabe numa folha e vira o norte da empresa.','Quando você sente que atira para todo lado, ou quando precisa explicar a estratégia para a equipe em 1 minuto.','A estratégia da empresa numa página, com as cinco respostas.',['Escrever aonde a empresa quer chegar','Escolher onde jogar (quais clientes, regiões e canais) e onde não jogar','Definir por que vão te escolher e o que precisa saber fazer para isso']],
+['E2','e','Estratégias Genéricas de Porter',3,6,10,0,'Vou ganhar por ser o mais barato, o diferente ou o especialista num nicho?','Só existem três jeitos de vencer: ser o mais barato de todos, ser diferente a ponto de o cliente pagar mais, ou ser o melhor para um grupo específico. Quem tenta ser tudo ao mesmo tempo acaba sem nada.','Quando você não sabe se baixa o preço ou investe em qualidade.','A escolha da sua posição e o que muda no dia a dia para sustentá-la.',['Comparar o seu preço e a sua qualidade com os concorrentes','Escolher uma das três posições','Listar o que precisa mudar para ser coerente com ela']],
+['E3','e','Oceano Azul (Curva de Valor e ERRC)',8,16,28,0,'Como sair da briga de preço e criar algo que ninguém oferece?','O "oceano vermelho" é onde todo mundo briga pelo mesmo cliente do mesmo jeito. O "oceano azul" é criar um espaço novo. Você decide o que eliminar, reduzir, aumentar e criar em relação ao que todo o seu ramo faz.','Quando o seu ramo está saturado e todo mundo compete só no preço.','Um desenho do que o seu ramo oferece e da sua nova proposta, diferente de todos.',['Listar o que todo o seu ramo oferece','Desenhar a "curva" sua e a dos concorrentes','Decidir o que eliminar, reduzir, aumentar e criar']],
+['E4','e','Matriz de Ansoff',4,8,14,0,'Para crescer, vendo mais para quem já compra, busco clientes novos ou crio produtos novos?','É um mapa com quatro caminhos para crescer, do mais seguro ao mais arriscado: vender mais do mesmo para os mesmos clientes, levar o que você já faz para clientes novos, criar produtos novos ou arriscar algo totalmente novo.','Quando você quer crescer e tem muitas ideias, mas não sabe por qual começar.','A lista das suas ideias de crescimento organizada por risco, com as prioridades.',['Listar todas as ideias de crescimento','Colocar cada ideia num dos quatro caminhos','Escolher por onde começar, do menor risco para o maior']],
+['E5','e','Matriz BCG',4,8,14,0,'Quais produtos merecem investimento e quais estão só me dando trabalho?','Classifica seus produtos em quatro tipos: estrela (cresce e vende bem), vaca leiteira (vende bem e paga as contas), interrogação (cresce mas ainda não dá lucro) e abacaxi (dá trabalho e não dá retorno).','Quando o cardápio ou o catálogo cresceu demais e você não sabe o que cortar.','O mapa dos seus produtos com a decisão para cada um: investir, manter ou cortar.',['Levantar quanto cada produto vende e se está crescendo','Colocar cada um no mapa','Decidir o que investir, manter ou cortar']],
+['E6','e','STP e Posicionamento',8,16,28,1,'Para quem exatamente eu vendo e como quero ser lembrado?','Primeiro você divide o mercado em grupos de pessoas parecidas. Depois escolhe para quais grupos vai vender (não dá para agradar todo mundo). Por fim, escreve a frase que quer que esses clientes pensem quando ouvirem o seu nome.','Quando a sua comunicação fala com "todo mundo" e não convence ninguém.','A definição do seu cliente ideal e a frase de posicionamento da marca.',['Dividir o mercado em grupos','Escolher de 1 a 3 grupos para atender','Escrever a frase de posicionamento']],
+['T1','t','Value Proposition Canvas',6,12,20,1,'O que eu ofereço resolve mesmo o problema do meu cliente?','É uma folha com dois lados. De um lado, o que o cliente quer fazer, o que o incomoda e o que o deixaria feliz. Do outro, o que você oferece. Quando um lado encaixa no outro, a sua oferta faz sentido.','Antes de lançar um produto, mudar o cardápio ou escrever um anúncio.','A sua proposta de valor numa frase, que serve para anúncio, vitrine e vendedor.',['Preencher o lado do cliente','Preencher o lado do que você oferece','Ligar os dois lados e escrever a frase']],
+['T2','t','Mix de Marketing 7P',6,12,20,0,'Todos os detalhes do meu negócio contam a mesma história?','São sete pontos que o cliente percebe: produto, preço, ponto de venda, divulgação, pessoas, processos e ambiente. Se a sua marca é "rápida" mas o caixa demora, a história quebra. Esta ferramenta alinha os sete.','Depois de definir o posicionamento, para colocá-lo em prática no dia a dia.','Um quadro com as ações para cada um dos sete pontos, com responsável e prazo.',['Revisar cada ponto à luz do posicionamento','Listar o que mudar em cada um','Definir quem faz e até quando']],
+['T3','t','Jornada do Cliente e Funil',6,14,24,1,'Em que momento eu perco os clientes no caminho até a compra?','É o caminho que a pessoa faz desde que ouve falar de você até virar cliente fiel. Como um balde, ele vaza em algum ponto. Você mede quantos passam em cada etapa e descobre onde está o furo.','Quando muita gente conhece a empresa mas pouca compra, ou quando compra uma vez e não volta.','O desenho do caminho do cliente, com números de cada etapa, metas e ações para tapar os furos.',['Desenhar as etapas, do primeiro contato à recompra','Medir quantos clientes passam por cada etapa','Escolher o maior furo e definir ações para ele']],
+['T4','t','Growth e Experimentação',6,12,20,0,'Como testar ideias gastando pouco antes de apostar alto?','Em vez de gastar muito numa ideia que parece boa, você faz um teste pequeno e rápido, mede o resultado e decide: continua, ajusta ou abandona. É o jeito de errar barato.','Quando há muitas ideias e pouco dinheiro, ou quando ninguém sabe se uma ação dá resultado.','Uma lista de testes por ordem de prioridade e um registro do que funcionou.',['Listar ideias de teste','Dar nota para impacto, confiança e facilidade de cada uma','Rodar um teste por vez e anotar o resultado e a decisão']],
+['X1','x','OKRs',6,12,20,1,'Quais são as 2 ou 3 metas que importam neste trimestre?','O Objetivo é aonde você quer chegar, numa frase que anima a equipe. Os Resultados-chave são os números que provam que você chegou. Por exemplo: "ser o café preferido do bairro", provado por "30% dos clientes voltam toda semana".','Todo início de trimestre, para a equipe inteira saber o que é prioridade.','O quadro de metas do trimestre, com dono e um placar que mostra o andamento.',['Escolher de 2 a 3 objetivos','Definir de 2 a 4 números para cada objetivo','Atualizar o placar toda semana']],
+['X2','x','Implantação 4DX',6,12,20,0,'Como fazer o plano sair do papel quando o dia a dia engole tudo?','São quatro hábitos de execução: escolher uma meta só, cuidar das atitudes que levam a ela, deixar o placar à vista de todos e fazer uma reunião curta toda semana. É como um treino: pouco, mas sempre.','Quando os planos morrem na correria, ou quando a equipe não sabe se está ganhando ou perdendo.','Um placar visível e uma reunião semanal de 15 minutos que mantém o plano vivo.',['Escolher a meta mais importante','Definir as atitudes semanais que levam a ela','Montar o placar e marcar a reunião semanal']],
+['X3','m','Balanced Scorecard',6,14,28,0,'Meus números contam se a estratégia está funcionando?','É um painel com quatro tipos de indicador, como o painel de um carro: dinheiro, clientes, processos internos e equipe. Mostra também como um puxa o outro: equipe treinada gera processo rápido, que gera cliente feliz, que gera dinheiro.','Quando você tem muitos números e nenhum que diga se a estratégia está dando certo.','Um painel com poucos indicadores, ligados à estratégia.',['Desenhar como os quatro tipos se ligam','Escolher 2 a 3 indicadores de cada tipo','Montar o painel (Looker Studio ou Power BI)']],
+['X4','m','Check-in Trimestral',4,6,10,1,'O que funcionou, o que não funcionou e o que muda agora?','É uma reunião a cada três meses para olhar os números com calma, entender o que deu certo e ajustar o plano. O plano não é uma estátua: ele aprende.','Ao final de cada trimestre, sempre.','Um resumo do trimestre e o plano ajustado para os próximos três meses.',['Revisar as metas e os números do trimestre','Anotar o que aprendeu','Ajustar as prioridades do próximo trimestre']],
+['F1','f','Unit Economics (CAC, LTV, Payback)',4,8,14,1,'Quanto eu gasto para conquistar um cliente e quanto ele me devolve?','CAC é quanto custa conquistar um cliente novo. LTV é quanto de lucro ele deixa enquanto for cliente. Se o LTV não for bem maior que o CAC, você está pagando para trabalhar. O payback é em quantos meses o dinheiro investido volta.','Antes de aumentar o investimento em anúncios, ou para comparar quais canais valem a pena.','Uma calculadora por canal que mostra quais trazem lucro e quais dão prejuízo.',['Levantar quanto gastou em cada canal e quantos clientes novos ele trouxe','Calcular CAC, LTV e payback','Tirar verba do pior canal e colocar no melhor']],
+['F2','f','ROMI e Atribuição',4,10,18,0,'Cada real que eu coloco em marketing volta quantos reais?','ROMI é o retorno do investimento em marketing: para cada R$ 1 gasto, quanto voltou de lucro. A atribuição é descobrir qual ação trouxe cada venda, usando cupom, link ou a pergunta "como nos conheceu?".','Quando você investe em várias ações e não sabe qual funciona.','O retorno de cada ação de marketing, mostrando o que cortar e o que reforçar.',['Escolher como identificar de onde veio cada venda','Calcular o retorno de cada ação','Cortar as que dão prejuízo e reforçar as melhores']],
+['F3','f','Marketing Mix Modeling',0,24,40,0,'Quanto das minhas vendas vem de cada canal, inclusive dos que não dá para medir com cupom?','É um modelo estatístico que olha dois anos de vendas e de investimentos e separa o que vendeu por causa de cada canal, do clima, de feriados e da força da marca. Precisa de bastante histórico de dados.','Para empresas médias e grandes que investem em vários canais, inclusive rádio, TV e outdoor.','Um modelo que mostra a contribuição de cada canal e simula a melhor divisão da verba.',['Juntar 2 anos de dados semanais','Rodar o modelo (Robyn ou Meridian)','Simular a melhor divisão da verba']],
+['F4','f','Orçamento por Objetivo e Tarefa',4,8,14,1,'Quanto eu preciso investir em marketing para bater a minha meta?','Em vez de chutar um valor ("vou gastar 5% do faturamento"), você parte da meta: quantos clientes novos quer e quanto custa conquistar cada um em cada canal. A conta mostra quanto investir.','No planejamento anual, ou sempre que a meta de vendas mudar.','O orçamento de marketing por canal, com uma reserva para testes.',['Definir a meta de clientes novos','Dividir a meta entre os canais e multiplicar pelo custo de cada cliente','Separar uma reserva para testar coisas novas']],
+['F5','f','Projeção com Cenários',6,12,24,0,'Como vai ficar o meu caixa nos próximos 12 meses, se der certo e se der errado?','Você projeta vendas, custos e lucro mês a mês em três versões: a pessimista, a esperada e a otimista. Assim não é pego de surpresa e sabe quanto de reserva precisa.','Antes de um investimento grande, de pedir empréstimo ou de contratar.','Uma projeção de 12 meses em três cenários e o alerta de quando o caixa aperta.',['Definir os números que movem o negócio (visitas, conversão, preço)','Montar os três cenários','Ver em que mês o caixa fica apertado no cenário ruim']],
+['F6','f','Valuation (Fluxo de Caixa Descontado)',0,16,30,0,'Quanto o plano aumenta o valor da minha empresa?','Transforma o dinheiro que o plano vai gerar nos próximos anos em valor de hoje, porque R$ 100 daqui a cinco anos valem menos que R$ 100 agora. Mostra quanto a empresa vale a mais por causa do plano.','Para empresas que pensam em atrair sócio, investidor ou vender o negócio.','O valor que o plano acrescenta à empresa, em reais de hoje.',['Projetar o caixa extra que o plano gera','Definir a taxa de desconto','Calcular o valor de hoje']],
+['A1','a','Acompanhamento Mensal',8,16,32,0,'Quem me ajuda a manter o plano funcionando depois que a consultoria termina?','Uma reunião por mês com a consultora para olhar o placar, destravar o que emperrou e ajustar o rumo. É como ter um personal trainer do plano.','Depois que as ferramentas foram implantadas, para não perder o ritmo.','Uma reunião mensal, a leitura do placar e os ajustes do mês. Preço por mês.',['Reunião mensal de acompanhamento','Leitura do placar e das metas','Ajustes do plano e próximos passos']]
+].map(r=>({c:r[0],f:r[1],n:tc(r[2]),h:{P:r[3],M:r[4],G:r[5]},b:!!r[6],q:r[7],d:r[8],w:r[9],e:r[10],s:r[11]}));
+// Exemplos em forma de história: a Lúcia e o Café Aurora (personagem e empresa fictícias)
+const EXCO='Conheça a Lúcia. Ela amava café, juntou as economias e abriu o Café Aurora sem nunca ter estudado marketing. Três anos depois tem 3 lojas no centro da cidade, muito trabalho e uma dúvida: "por que eu vendo bastante e sobra tão pouco?". Acompanhe como cada ferramenta ajudou a Lúcia.';
+// [situação, o que ela fez (lista), o que descobriu (lista), o que mudou]
+const EX={
+D1:['A Lúcia sentia que "as coisas estavam diferentes", mas não sabia dizer o quê. Numa tarde, sentou com um caderno e olhou para fora da cafeteria.',['Governo: a reforma tributária vai mudar os impostos sobre o que ela vende.','Economia: o saco de café que custava R$ 400 passou para R$ 620 em um ano.','Pessoas: os escritórios vizinhos adotaram trabalho em casa às segundas e sextas. O movimento nesses dias caiu pela metade.','Tecnologia: 3 em cada 10 pedidos já chegavam pelo WhatsApp ou por aplicativo.','Meio ambiente: clientes começaram a trazer a própria caneca.','Leis: para usar o telefone dos clientes do cartão fidelidade, ela precisa pedir autorização (LGPD).'],['O problema não era "o mercado". Eram três coisas concretas: o café mais caro, as segundas e sextas vazias e os pedidos migrando para o celular.'],'Ela parou de se preocupar com tudo ao mesmo tempo e escolheu cuidar dessas três.'],
+D2:['A Lúcia pensava em abrir a 4ª loja, mas antes quis saber se o ramo de cafeterias ainda valia a pena.',['Concorrentes: 12 cafeterias num raio de 2 km. Nota 4 de 5.','Novos entrantes: uma grande rede anunciou loja no bairro. Nota 3.','Substitutos: a máquina de cápsula no escritório. Nota 4.','Clientes: trocam de café com facilidade. Nota 3.','Fornecedor: contrato de um ano com a torrefação. Nota 2.'],['Quem mais "comia o bolo" eram os concorrentes e a máquina de cápsula. Se ela brigasse por preço, perderia.'],'Ela decidiu competir por rapidez e por atendimento, e não por preço. A 4ª loja ficou para depois.'],
+D3:['A Lúcia não conseguia responder a uma pergunta simples: "por que alguém escolhe o Aurora e não a padaria da esquina?".',['Cliente: gente de 25 a 45 anos que trabalha ali perto. De manhã quer rapidez; à tarde, um lugar tranquilo para conversar.','Concorrentes: a rede grande tem marca forte; a padaria tem preço baixo; os cafés especiais têm qualidade, mas são lentos.','Aurora: café torrado na cidade e baristas que chamam o cliente pelo nome. Ponto fraco: fila de 15 minutos de manhã.'],['O cliente quer rapidez e o Aurora tem um café muito bom, mas é lento justamente na hora em que o cliente tem pressa.'],'A frase que guiou o resto do plano: "café especial, sem perder tempo".'],
+D4:['As 3 lojas faturavam R$ 3 milhões por ano, mas o lucro era pequeno. A Lúcia resolveu seguir o caminho do dinheiro.',['Desenhou o caminho: compra do grão, torra, preparo, atendimento, entrega e cartão fidelidade.','Anotou quanto cada etapa custa e quanto tempo leva.'],['Os aplicativos de entrega ficavam com 23% de cada pedido.','Entre 7h30 e 8h30, cerca de 40 pessoas por dia desistiam da fila e iam embora.'],'Dois "canos vazando" encontrados: a taxa do aplicativo e a fila da manhã. Os dois viraram prioridade.'],
+D5:['A Lúcia tinha várias coisas boas e queria saber em qual valia a pena investir.',['Blend próprio de café: vale dinheiro, é raro, é difícil de copiar e ela usa bem. Passou nas 4 perguntas.','Ponto perto dos escritórios: vale, mas a rede grande pode abrir ao lado.','Baristas treinados: valem, mas o concorrente pode contratá-los.','4.200 clientes no cartão fidelidade: vale, é raro, é difícil de copiar... mas ela nunca usou esses dados.'],['O maior tesouro da Lúcia estava parado na gaveta: a lista de 4.200 clientes fiéis.'],'Ela decidiu organizar essa lista e usá-la para falar com cada cliente.'],
+D6:['A Lúcia achava que os clientes vinham "pelo café gostoso". Ela resolveu perguntar.',['Conversou 30 minutos com 8 clientes, com o gravador ligado e autorização deles.','A IA transcreveu as conversas e juntou as frases parecidas.'],['"Eu não venho pelo café. Venho porque às 8h preciso começar o dia bem, e aqui é rápido e alguém sabe o meu nome." (Rafael, cliente)','"Quando quero conversar com um cliente meu fora do escritório, trago ele aqui. Preciso de um lugar tranquilo e com tomada." (Bia, cliente)'],'O cliente não "compra café". Ele contrata o Aurora para começar bem o dia e para parecer profissional numa reunião. Isso mudou tudo o que veio depois.'],
+D7:['Com tudo isso anotado, a Lúcia tinha muita informação e nenhum plano.',['Forças: café próprio; 4.200 clientes fiéis.','Fraquezas: fila de manhã; pouco lugar para sentar.','Oportunidades: escritórios vizinhos; pedidos pelo celular.','Ameaças: a rede grande chegando; o café cada vez mais caro.'],['Força + oportunidade: vender café por assinatura para os escritórios vizinhos.','Força + ameaça: fortalecer o cartão fidelidade antes de a rede abrir.','Fraqueza + oportunidade: aceitar pedido antecipado pelo WhatsApp para acabar com a fila.','Fraqueza + ameaça: enxugar o cardápio para proteger o lucro.'],'Saíram 4 caminhos concretos para escolher na Estratégia.'],
+E1:['Os 4 caminhos pareciam bons. A Lúcia precisava escolher, e escolher também o que NÃO fazer.',['Aonde quero chegar: ser o café da manhã de quem trabalha no centro.','Para quem: profissionais e escritórios a até 1 km das lojas. Não é para estudantes que ficam 4 horas com um café só.','Por que vão me escolher: o café fica pronto quando você chega, e a equipe já sabe o seu "de sempre".','O que preciso saber fazer: receber pedido antecipado e usar a lista de clientes.','Como vou acompanhar: um placar semanal com o tempo de fila e quantos clientes voltaram.'],[],'A estratégia do Aurora coube numa folha, colada na parede da cozinha das 3 lojas.'],
+E2:['A rede grande ia abrir ao lado. O impulso da Lúcia foi baixar o preço.',['Comparou: ela nunca seria mais barata que a rede grande nem que a padaria.'],['O caminho era ser o melhor para um grupo específico: quem trabalha no centro e tem pressa.'],'Ela manteve o preço até 10% acima da rede, explicado pela rapidez e pelo café próprio. E tirou o almoço do cardápio, que não combinava com essa escolha.'],
+E3:['Todas as cafeterias do centro ofereciam o mesmo: cardápio grande, wi-fi e sofá. A Lúcia quis fugir dessa briga.',['Eliminar: o almoço executivo.','Reduzir: as mesas de ficar o dia todo na loja 1.','Aumentar: a rapidez, com o pedido pronto na hora em que o cliente chega.','Criar: a assinatura de café para escritórios, entregue toda manhã.'],['O Aurora passou a oferecer menos variedade que os concorrentes e muito mais rapidez, algo que ninguém no centro fazia.'],'Nasceu um café diferente de todos, em vez de mais um igual.'],
+E4:['A Lúcia tinha mil ideias para crescer: loja nova, curso de barista, vender café em pacote...',['Vender mais para quem já é cliente (cartão fidelidade digital): risco baixo.','Atender clientes novos com o mesmo produto (escritórios): risco médio.','Criar um produto novo (café em pacote para levar para casa): risco médio.','Algo totalmente novo (curso de barista): risco alto.'],[],'Ordem escolhida: primeiro os clientes atuais, depois os escritórios, depois o café em pacote. O curso ficou para o ano seguinte.'],
+E5:['O cardápio tinha 64 itens. A cozinha vivia sobrecarregada.',['Estrela: cafés especiais. Crescem 18% ao ano e são 40% das vendas.','Vaca leiteira: café coado e pão de queijo. Vendem sempre e pagam as contas.','Interrogação: entrega por aplicativo. Cresce, mas quase não dá lucro.','Abacaxi: almoço executivo. São 6% das vendas e dão prejuízo.'],[],'O almoço saiu do cardápio, a cozinha respirou e sobrou tempo para fazer o café da manhã melhor.'],
+E6:['O Instagram do Aurora falava com "todo mundo" e não convencia ninguém.',['Dividiu o público em 4 grupos: profissionais do centro, escritórios, estudantes e famílias no fim de semana.','Escolheu atender os dois primeiros. Estudantes e famílias continuam bem-vindos, mas não são o foco.'],['A frase do Aurora: "Para quem trabalha no centro e não tem tempo a perder, o Aurora é o café especial que fica pronto quando você chega, porque você pede antes e a gente já sabe o seu de sempre."'],'Cada post, cartaz e treinamento passou a seguir essa frase.'],
+T1:['A Lúcia queria lançar o pedido antecipado e precisava ter certeza de que ele resolvia o problema do cliente.',['Lado do cliente: quer começar bem o dia; detesta fila; adora ser reconhecido.','Lado do Aurora: pedido antecipado pelo WhatsApp; "o de sempre" salvo; pontos automáticos no cartão.'],['Encaixe: a fila (o que incomoda) é resolvida pelo pedido antecipado; ser reconhecido (o que deixa feliz) é atendido pelo "de sempre" salvo.'],'A frase que foi para a vitrine: "Seu café especial pronto quando você chega."'],
+T2:['A estratégia estava clara, mas o dia a dia das lojas ainda contava outra história.',['Produto: cardápio de 64 para 22 itens.','Preço: combo da manhã por R$ 19,90 até as 9h.','Ponto de venda: 3 lojas e entrega nos escritórios a até 1 km.','Divulgação: parceria com os prédios comerciais vizinhos.','Pessoas: um barista só para os pedidos antecipados das 7h às 9h.','Processo: o cliente escolhe a hora e retira sem fila.','Ambiente: um balcão verde de retirada rápida, logo na entrada.'],[],'Do cardápio ao balcão, tudo passou a dizer "rápido e especial".'],
+T3:['Muita gente experimentava o Aurora uma vez e nunca mais voltava. A Lúcia quis achar o furo do balde.',['De cada 100 pessoas que entravam pela primeira vez: 45 se cadastravam no cartão; 38 voltavam em 30 dias; 22 viravam clientes de toda semana.'],['O maior furo era entre a primeira e a segunda visita.'],'Ação: no dia seguinte à primeira compra, uma mensagem no WhatsApp: "Amanhã quer que a gente já deixe o seu café pronto?". Meta: subir de 38 para 50 a cada 100.'],
+T4:['A equipe deu 15 ideias para trazer o cliente de volta. Não dava para fazer todas.',['Deu nota para cada ideia (impacto, confiança e facilidade) e começou pela mais bem avaliada: a mensagem no WhatsApp.','Testou por 4 semanas só na loja 1, comparando com a loja 2.'],['Na loja 1, os clientes que voltavam em 30 dias subiram de 38 para 46 a cada 100. Na loja 2, nada mudou.'],'A ideia funcionou, custou quase nada e foi levada para as 3 lojas. A ideia do panfleto, que todos achavam ótima, nunca foi testada porque ficou no fim da fila.'],
+X1:['Era janeiro e a Lúcia queria que a equipe toda soubesse o que importava naquele trimestre.',['Objetivo 1: "Ser o café da manhã de quem trabalha no centro". Provado por: pedidos antecipados de 0 para 25% das vendas da manhã; fila de 15 para 5 minutos; clientes de toda semana de 22 para 30%.','Objetivo 2: "Conquistar os escritórios". Provado por: 10 escritórios com assinatura.'],[],'Cada meta ganhou um dono, e o placar ficou pendurado na cozinha de cada loja.'],
+X2:['Em fevereiro, a correria tinha engolido o plano. Ninguém lembrava mais das metas.',['Meta única: clientes de toda semana de 22% para 30% até 31 de março.','Atitudes da semana: cadastrar todo cliente novo e mandar a mensagem de volta em até 24 horas.','Placar: quadro na cozinha, atualizado toda sexta.','Reunião: toda segunda, 15 minutos, em pé. Cada gerente diz um compromisso para a semana.'],[],'Em 6 semanas, o cadastro de clientes novos subiu de 45 para 71 a cada 100.'],
+X3:['A Lúcia olhava 30 números por semana e não sabia dizer se a estratégia estava dando certo.',['Dinheiro: vendas +15% no ano; lucro de 18%.','Clientes: 30% voltando toda semana.','Processos: fila de 5 minutos; 25% de pedidos antecipados.','Equipe: todos treinados no pedido antecipado.'],['A lógica do painel: equipe treinada → atendimento rápido → cliente volta → mais dinheiro.'],'De 30 números, ficaram 7. Ela olha o painel no celular em 2 minutos.'],
+X4:['Fim de março. Hora de ver o que deu certo.',['Deu certo: os pedidos antecipados chegaram a 19% (a meta era 25%, mas o avanço foi grande).','Não deu certo: só 3 escritórios assinaram (a meta era 10).'],['Ao conversar com os escritórios, a Lúcia descobriu que quem decide é o RH, e não o chefe da área.'],'Ajuste do próximo trimestre: oferecer a assinatura ao RH como benefício para os funcionários e levar o balcão rápido para a loja 2.'],
+F1:['A Lúcia gastava em Instagram, aplicativos e brindes, sem saber o que valia a pena.',['Instagram: gastou R$ 3.000 no mês e trouxe 120 clientes novos. Cada cliente custou R$ 25.','Indicação (cliente traz amigo e ganha um café): R$ 600 em cafés grátis trouxeram 60 clientes. Cada um custou R$ 10.','Um cliente do Aurora gasta R$ 38 por visita e vem umas 30 vezes por ano: deixa cerca de R$ 627 de lucro por ano.'],['Os dois canais se pagam na primeira semana! Já o aplicativo de entrega, com taxa de 23%, quase não deixava lucro.'],'Ela aumentou a indicação, que é o canal mais barato, e passou a incentivar o pedido direto pelo WhatsApp.'],
+F2:['A Lúcia investia em três ações e queria saber qual dava retorno.',['Deu um cupom diferente para cada ação.','Instagram: investiu R$ 3.000, voltaram R$ 9.600 de lucro. Para cada R$ 1, voltaram R$ 3,20.','Panfletos: investiu R$ 1.200, voltaram R$ 900. Ela perdeu dinheiro.','Parceria com prédios comerciais: investiu R$ 800, voltaram R$ 4.000. Para cada R$ 1, voltaram R$ 5.'],[],'Os panfletos acabaram e o dinheiro foi para as parcerias com os prédios.'],
+F3:['Para ilustrar, imagine o Aurora daqui a alguns anos, com 15 lojas, anunciando em rádio, Instagram e outdoor.',['Juntou 2 anos de vendas semanais, o investimento em cada canal, o clima e os feriados.','O modelo separou o que vendeu por causa de cada coisa.'],['70% das vendas vêm dos clientes fiéis, que viriam de qualquer jeito.','O Instagram responde por 12%; a rádio, por 4%, e acima de R$ 5 mil por mês ela não traz mais ninguém.'],'Tirar R$ 2 mil da rádio e colocar no Instagram aumenta as vendas em cerca de 3%, sem gastar um real a mais.'],
+F4:['Todo ano a Lúcia chutava: "vou gastar R$ 50 mil em marketing". Desta vez, fez a conta ao contrário.',['Meta: 1.200 clientes novos no ano.','Instagram: 600 clientes × R$ 25 = R$ 15.000.','Indicação: 360 clientes × R$ 10 = R$ 3.600.','Prédios comerciais: 240 clientes × R$ 40 = R$ 9.600.','Reserva para testar ideias novas (15%): R$ 4.230.'],[],'Total: R$ 32.430, e não os R$ 50 mil do chute. Ela economizou e ainda sabe exatamente para onde vai cada real.'],
+F5:['A Lúcia queria contratar 2 baristas, mas tinha medo de faltar dinheiro.',['Cenário ruim: vendas de R$ 2,9 milhões no ano e lucro de R$ 40 mil.','Cenário esperado: vendas de R$ 3,3 milhões e lucro de R$ 260 mil.','Cenário bom: vendas de R$ 3,6 milhões e lucro de R$ 420 mil.'],['No cenário ruim, o caixa ficaria negativo em março e abril, por causa das férias escolares e do IPTU.'],'Ela contratou os baristas, mas antes guardou uma reserva de 2 meses de custo fixo. Dormiu tranquila.'],
+F6:['Para ilustrar, imagine o Aurora com 15 lojas e um investidor interessado em entrar como sócio.',['O plano gera R$ 300 mil a mais de caixa por ano, crescendo 5% ao ano.','Trazendo esse dinheiro futuro para valores de hoje, com uma taxa de 16% ao ano...'],['...o plano acrescenta cerca de R$ 1,07 milhão ao valor da empresa.'],'Com esse número na mão, a Lúcia negociou a entrada do sócio com muito mais segurança.'],
+A1:['O plano estava implantado. A Lúcia tinha medo de voltar aos velhos hábitos.',['Uma reunião por mês com a consultora, de 50 minutos: 10 para o placar, 15 para o que travou, 15 para decidir e 10 para combinar os próximos passos.'],['No mês 4, a fila da loja 2 voltou a 9 minutos.'],'Decisão na mesma reunião: um barista extra das 7h às 9h por 30 dias. No mês seguinte, a fila voltou a 5 minutos.']
+};
+function exStory(m){const x=EX[m.c];if(!x)return '';const[sit,fez,ach,mud]=x;return `<article class="exm"><h3>${esc(m.n)}</h3><p class="exq">${esc(m.q)}</p><div class="story"><div><b>A situação</b><p>${esc(sit)}</p></div><div><b>O que a Lúcia fez</b><ul class="exl">${fez.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>${ach.length?`<div><b>O que ela descobriu</b><ul class="exl">${ach.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div>`:''}<div class="win"><b>O que mudou</b><p>${esc(mud)}</p></div></div></article>`}
+M.splice(M.findIndex(m=>m.c==='A1'),1);PH.splice(PH.findIndex(p=>p.id==='a'),1);
+const byC=Object.fromEntries(M.map(m=>[m.c,m]));
+const brl=v=>'R$ '+Math.round(v).toLocaleString('pt-BR');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+// Trilha de 12 meses
+const TR=[
+ {t:'Entender o seu cliente e o seu negócio',c:['D3','D6']},
+ {t:'Olhar para fora: mercado e concorrência',c:['D1','D2']},
+ {t:'Achar onde o dinheiro se perde',c:['D4','D5','D7']},
+ {t:'Escolher para quem vender',c:['E6','E2']},
+ {t:'Definir o seu jeito de vencer',c:['E1','E3']},
+ {t:'Planejar o crescimento',c:['E4','E5','X4']},
+ {t:'Montar uma oferta irresistível',c:['T1','T2']},
+ {t:'Parar de perder clientes no caminho',c:['T3','T4']},
+ {t:'Colocar o dinheiro no lugar certo',c:['F1','F4','F2']},
+ {t:'Transformar o plano em metas',c:['X1','X2']},
+ {t:'Medir e se preparar para o próximo ano',c:['X3','F5']},
+ {t:'Revisão do ano e ferramentas avançadas',c:['F3','F6']}];
+const mesOf=c=>TR.findIndex(x=>x.c.includes(c))+1;
+const PL=[
+ {id:'mensal',n:'Mensal',p:99,s:'por mês',d:['Uma etapa nova da trilha liberada a cada mês','Assistente de IA (até 300 pedidos por mês) e exemplos incluídos','Plano em PDF ao fim de cada etapa','Cancele quando quiser: o que você já preencheu continua seu']},
+ {id:'completo',n:'Completo',p:79,s:'por mês, em 12x (R$ 948 no ano)',tag:'Mais vantajoso',d:['Todas as ferramentas liberadas no primeiro dia','Siga no seu ritmo, sem esperar o mês seguinte','Assistente de IA (até 300 pedidos por mês) e exemplos incluídos','Plano em PDF ao fim de cada etapa']}];
+const KEY='trato-app-v8';
+const DEF={co:'Empresa Exemplo',setor:'',plan:null,mes:1,ai:{m:'',n:0},done:{},sn:{},notes:{},
+ ue:[{n:'Google Ads',g:8000,c:40,t:350,k:4,m:45,x:35},{n:'Instagram/Meta',g:6000,c:25,t:350,k:3,m:45,x:40},{n:'Indicação',g:1500,c:15,t:400,k:5,m:45,x:20}],
+ okr:[{o:'Ser a primeira opção da região',k:'Clientes novos por mês',d:'Comercial',i:40,me:70,a:52},{o:'Ser a primeira opção da região',k:'Custo por cliente novo (R$)',d:'Marketing',i:260,me:200,a:240},{o:'Fidelizar quem já compra',k:'Recompra em 90 dias (%)',d:'Atendimento',i:20,me:30,a:24}],
+ chat:[]};
+let S;try{S=Object.assign(structuredClone(DEF),JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){S=structuredClone(DEF)}
+if(S.plan&&!PL.some(x=>x.id===S.plan))S.plan='completo';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const open_=c=>S.plan==='completo'||(!!S.plan&&mesOf(c)<=S.mes);
+const app=document.getElementById('app');
+const toastEl=document.getElementById('toast');
+let tt;const toast=t=>{toastEl.textContent=t;toastEl.style.display='block';clearTimeout(tt);tt=setTimeout(()=>toastEl.style.display='none',2600)};
+const phOf=c=>PH.find(p=>p.id===byC[c].f);
+const mesCol=i=>phOf(TR[i].c[0]).c;
+const lock='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+
+function inicio(){
+ const pts=[[70,360],[190,292],[300,232],[350,150],[455,78]];
+ const road=`<svg class="road" viewBox="0 0 520 420" role="img" aria-label="O caminho da Trato Techs em cinco fases"><path d="M10,400 Q40,360 70,360 T190,292 T300,232 T350,150 T455,78 T515,20" fill="none" stroke="#dfe7e3" stroke-width="34" stroke-linecap="round"/><path d="M10,400 Q40,360 70,360 T190,292 T300,232 T350,150 T455,78 T515,20" fill="none" stroke="#fff" stroke-width="3" stroke-dasharray="10 12"/>${PH.slice(0,5).map((p,i)=>{const[x,y]=pts[i],left=i>=3;return `<a href="#exemplos-${p.id}"><circle cx="${x}" cy="${y}" r="24" fill="${p.c}" stroke="#fff" stroke-width="4"/><text x="${x}" y="${y+7}" text-anchor="middle" fill="#fff" font-size="21" font-weight="700" font-family="Space Grotesk,sans-serif">${i+1}</text><text x="${left?x-34:x+34}" y="${y-2}" text-anchor="${left?'end':'start'}" fill="#0b0b10" font-size="21" font-weight="700" font-family="Space Grotesk,sans-serif">${p.n}</text><text x="${left?x-34:x+34}" y="${y+21}" text-anchor="${left?'end':'start'}" fill="#5b6168" font-size="16" font-family="Inter,sans-serif">${p.q}</text></a>`}).join('')}<g transform="translate(486,8)"><path d="M0,0 V44" stroke="#0b0b10" stroke-width="3"/><path d="M0,2 H26 L20,11 L26,20 H0Z" fill="#00a862"/></g></svg>`;
+ const pains=[['Vendo bastante, mas sobra pouco','Você trabalha o dia inteiro e, no fim do mês, não sabe para onde foi o dinheiro.'],['O cliente vem uma vez e não volta mais','Você atende bem, o cliente elogia... e nunca mais aparece. Enquanto isso, o concorrente da esquina vive cheio.'],['Faço de tudo e nada dá resultado','Post, promoção, panfleto, anúncio... sem saber o que funciona de verdade.']];
+ const faq=[['Preciso entender de marketing?','Não. Tudo foi escrito para quem nunca estudou o assunto. Cada passo diz exatamente o que fazer e mostra um exemplo.'],['Vou ter alguém me ajudando?','O app guia você passo a passo e o assistente de inteligência artificial tira dúvidas a qualquer hora, inclusive de madrugada.'],['Quanto tempo leva por mês?','Cada etapa da trilha tem 2 ou 3 ferramentas. Dá para fazer com 2 a 4 horas por mês.'],['Funciona no celular?','Sim. Abre no navegador do computador e do celular, e no celular pode ser instalado como aplicativo.'],['O assistente de IA tem limite?','Sim: até 300 pedidos por mês, o que dá folga para seguir a trilha com calma (um mês normal usa uns 40). O limite volta todo dia 1º.'],['Posso cancelar?','No plano Mensal, cancela quando quiser. Você para de receber etapas novas e perde o assistente de IA, mas continua vendo e baixando tudo o que já preencheu. O plano Completo vale por 12 meses.']];
+ const all=ORD.map(c=>byC[c]).filter(m=>m&&open_(m.c)),done=all.filter(m=>S.done[m.c]).length,next=all.find(m=>!S.done[m.c]);
+ return `${S.plan?`<section class="resume"><div class="wrap row" style="justify-content:space-between"><span><b>${esc(S.co)}</b> · ${done} de ${all.length} ferramentas concluídas</span>${next?`<button class="pri" data-go="#modulo-${next.c.toLowerCase()}">Continuar: ${esc(next.n)}</button>`:`<button data-go="#trilha">Ver minha trilha</button>`}</div></section>`:''}
+ <section class="hero band"><div class="wrap">
+  <div><div class="kick"><b>Trato Techs</b><span>Planejamento Estratégico de Marketing</span></div>
+   <h1>Você abriu o seu negócio com coragem. Agora ele precisa de um plano.</h1>
+   <p>A Trato Techs é um aplicativo que guia você, passo a passo, a montar e colocar em prática o plano de marketing da sua empresa. Em linguagem simples, com exemplos e um assistente de inteligência artificial. Você faz no seu ritmo, sem precisar contratar ninguém.</p>
+   <div class="row"><button class="pri hw" data-go="#planos">Ver planos</button><button class="hg" data-go="#trilha">Conhecer a trilha de 12 meses</button></div>
+   <p class="friction" style="color:#d4ffe9">A partir de R$ 79 por mês · Funciona no celular · Sem precisar entender de marketing</p></div>
+  <div class="track">${road}</div>
+ </div></section>
+ <section class="cred"><div class="wrap"><span class="crt">Métodos criados pelos <strong>maiores nomes da estratégia e do marketing mundial</strong></span>${['Michael Porter','Philip Kotler','Clayton Christensen','Roger Martin','John Doerr','Kaplan e Norton'].map(n=>`<b>${n}</b>`).join('')}<span class="crt">agora explicados, passo a passo, para o seu negócio</span></div></section>
+ <section class="band blk" style="--ac:#d9480f"><div class="wrap"><span class="eb">O Problema</span><h2>Se você já pensou alguma destas frases, a Trato Techs é para você</h2><div class="g3">${pains.map(([t,d])=>`<div class="pain"><h3>"${t}"</h3><p>${d}</p></div>`).join('')}</div></div></section>
+ <section class="band blk" style="--ac:#1c64d9"><div class="wrap"><span class="eb">Como Funciona</span><h2>Feito para quem nunca estudou marketing</h2><div class="bento">
+  <div class="bt b1"><h3>Cada ferramenta começa por uma pergunta sua</h3><p>Nada de jargão. Você lê a pergunta, entende para que serve e segue os passos, um de cada vez.</p><div class="mini"><strong>Jornada do Cliente e Funil</strong><em>Em que momento eu perco os clientes no caminho até a compra?</em><span>É como um balde furado: você descobre onde está o furo.</span></div></div>
+  <div class="bt b2"><h3>Aprenda vendo alguém fazer</h3><p>Acompanhe a história da Lúcia, dona de um café, e veja cada ferramenta funcionando num negócio parecido com o seu.</p><button class="lnk" data-go="#exemplos">Ler a história →</button></div>
+  <div class="bt b3"><h3>Assistente de IA</h3><p>Explica cada passo com exemplos do seu ramo e monta o primeiro rascunho com você.</p><div class="bub">Como sei se estou gastando demais em anúncio?</div></div>
+  <div class="bt b4"><h3>Um plano para o ano todo</h3><p>A cada mês, uma etapa nova da trilha. Em 12 meses, a sua empresa tem diagnóstico, estratégia, plano, metas e painel de resultados.</p></div>
+  <div class="bt b5"><h3>Uma assinatura, tudo incluído</h3><p><span class="price">a partir de R$ 79</span> por mês, com todas as ferramentas, exemplos e o assistente.</p></div>
+ </div></div></section>
+ <section class="band blk" style="--ac:#007a48"><div class="wrap"><span class="eb">O Caminho</span><h2>A trilha de 12 meses</h2><p>Cada mês tem um objetivo claro e 2 ou 3 ferramentas para chegar lá.</p>
+  <div class="months">${TR.map((x,i)=>`<a href="#trilha-${i+1}" style="--pc:${mesCol(i)}"><b>Mês ${i+1}</b><span>${x.t}</span></a>`).join('')}</div></div></section>
+ <section class="band story-band"><div class="wrap two"><div><h2>Conheça a Lúcia</h2><p>Ela abriu o Café Aurora por amor ao café, sem saber nada de marketing. Três anos depois, vendia bem, mas sobrava pouco. Seguindo a trilha, descobriu que os clientes não vinham pelo café: vinham porque precisavam começar bem o dia, e ali alguém sabia o nome deles.</p><button class="pri" data-go="#exemplos">Ler a história da Lúcia</button><p class="note" style="margin-top:10px">A Lúcia e o Café Aurora são personagens inventados para explicar as ferramentas.</p></div>
+  <blockquote>"Eu não venho pelo café. Venho porque às 8h preciso começar o dia bem, e aqui é rápido e alguém sabe o meu nome."<cite>Rafael, personagem da história ilustrativa do Café Aurora (não é um depoimento real)</cite></blockquote></div></section>
+ <section class="band blk" style="--ac:#6741d9"><div class="wrap two"><div><span class="eb">Perguntas Frequentes</span><h2>Ainda com dúvida?</h2><p>As perguntas que todo dono de negócio faz antes de começar.</p><button class="pri" data-go="#planos">Ver planos</button></div>
+  <div>${faq.map(([q,a])=>`<details class="faq"><summary>${q}</summary><p>${a}</p></details>`).join('')}</div></div></section>
+ <section class="band blk" style="--ac:#0b7285"><div class="wrap two"><div><span class="eb">Comece Agora</span><h2>Sua empresa</h2><p>O assistente de IA usa estes dados para dar exemplos do seu ramo.</p>
+   <div class="calc"><div><label for="pco">Nome</label><input id="pco" value="${esc(S.co)}"></div><div><label for="pset">Ramo e cidade</label><input id="pset" placeholder="ex.: cafeteria, Sorocaba (SP)" value="${esc(S.setor)}"></div></div></div>
+  <div class="cta"><h2>Pronto para começar?</h2><p>O primeiro mês da trilha é entender o seu cliente e o seu negócio.</p><button data-go="#planos">Escolher meu plano</button></div></div><div style="max-width:1240px;margin:10px auto 0;text-align:center"><p class="note">Testando o app? <button class="lnk" id="wipe">Apagar tudo o que preenchi e começar do zero</button></p></div></section>`}
+
+function card(m){
+ const o=open_(m.c),n=mesOf(m.c);
+ return `<div class="card ${o?'':'locked'}">${S.done[m.c]?'<span class="tag done" style="align-self:flex-start">Concluída</span>':''}<h3>${esc(m.n)}</h3><p class="cq">${esc(m.q)}</p><p class="cr"><b>Você recebe:</b> ${esc(m.e)}</p>
+ <div class="act">${o?`<button class="pri" data-go="#modulo-${m.c.toLowerCase()}">${S.done[m.c]?'Rever':'Começar'}</button>`:`<span class="lk">${lock} ${S.plan?'Libera no mês '+n:'Assine para liberar'}</span><button class="lnk" data-go="#modulo-${m.c.toLowerCase()}">Saiba mais</button>`}</div></div>`}
+function shell(items,sel,main){
+ return `<div class="shell"><nav class="side" aria-label="Seções">${items.map(x=>`<a href="${x.h}" style="--pc:${x.c}" ${x.id===sel?'aria-current="page"':''}><b>${x.b}</b><span>${x.l}<small>${x.s}</small></span></a>`).join('')}</nav><div class="pane">${main}</div></div>`}
+const head=(c,b,t,q,extra='')=>`<header class="phh" style="--pc:${c}"><span class="phn">${b}</span><div><h2>${t}</h2><p class="phq">${q}</p></div>${extra}</header>`;
+function trilha(h){
+ let sel=+h.split('-')[1]||(S.plan&&S.plan!=='completo'?Math.min(S.mes,12):1);sel=Math.max(1,Math.min(12,sel));
+ const x=TR[sel-1],ms=x.c.map(c=>byC[c]),ok=S.plan==='completo'||(S.plan&&sel<=S.mes);
+ const items=TR.map((y,i)=>{const o=S.plan==='completo'||(S.plan&&i+1<=S.mes),d=y.c.filter(c=>S.done[c]).length;return {id:i+1,h:'#trilha-'+(i+1),c:mesCol(i),b:i+1,l:y.t,s:o?`${d} de ${y.c.length} concluídas`:(S.plan?'Libera no mês '+(i+1):'Assine para liberar')}});
+ const banner=!S.plan?`<div class="full"><span>Você está vendo a trilha completa. <b>Assine para liberar o primeiro mês</b> e começar hoje.</span><button class="pri" data-go="#planos">Ver planos</button></div>`:S.plan==='completo'?`<div class="full"><span>Plano Completo: <b>todas as ferramentas liberadas.</b> Siga a ordem dos meses ou vá direto ao que precisa.</span></div>`:`<div class="full"><span>Você está no <b>mês ${Math.min(S.mes,12)} de 12</b> da trilha. A próxima etapa libera no mês que vem.</span>${S.mes<12?'<button id="nextm">Simular próximo mês</button>':''}</div>`;
+ return `<section class="band slim"><div class="wrap"><div class="ttl"><h1>Minha trilha</h1><p>Um plano de 12 meses. Cada mês tem um objetivo e as ferramentas para chegar lá.</p></div>${banner}
+ ${shell(items,sel,`<section class="phb" style="--pc:${mesCol(sel-1)}">${head(mesCol(sel-1),sel,'Mês '+sel+': '+x.t,ms.map(m=>m.n).join(' · '),ok?'':`<span class="phs">${lock} ${S.plan?'Libera no mês '+sel:'Assine para liberar'}</span>`)}<div class="grid">${ms.map(card).join('')}</div>${ok?`<div class="pdfb"><div><b>Plano em PDF</b><span>Junta as suas respostas e os números desta etapa num documento para imprimir ou guardar.</span></div><div class="row"><button class="pri" data-pdf="etapa" data-n="${sel}">Baixar o plano do mês ${sel}</button><button data-pdf="tudo" data-n="${sel}">Baixar o plano completo até aqui</button></div></div>`:''}<div class="pn">${sel>1?`<a href="#trilha-${sel-1}">← Mês ${sel-1}</a>`:'<span></span>'}${sel<12?`<a href="#trilha-${sel+1}">Mês ${sel+1} →</a>`:''}</div></section>`)}
+ <p class="note" style="margin-top:12px">Protótipo: o botão "Simular próximo mês" existe só para você ver a trilha avançando.</p></div></section>`}
+function exemplos(h){
+ const id=h.slice(9),t=byC[id.toUpperCase()],sel=t?t.f:(PH.find(p=>p.id===id)?id:'d');
+ const p=PH.find(x=>x.id===sel),i=PH.indexOf(p),ms=M.filter(m=>m.f===sel&&EX[m.c]),cur=t&&t.f===sel?t:ms[0];
+ const all=M.filter(m=>EX[m.c]),k=all.indexOf(cur),prev=all[k-1],next=all[k+1];
+ const items=PH.map((x,j)=>({id:x.id,h:'#exemplos-'+x.id,c:x.c,b:j+1,l:x.n,s:M.filter(m=>m.f===x.id).length+' histórias'}));
+ return `<section class="band slim"><div class="wrap"><div class="ttl"><h1>Exemplos</h1><p>${esc(EXCO)}</p><p class="note">A Lúcia e o Café Aurora são personagens inventados. Todos os números são fictícios.</p></div>
+ ${shell(items,sel,`<section class="phb" style="--pc:${p.c}">${head(p.c,i+1,p.n,p.q+' '+p.t)}<nav class="tabs2 scroll" aria-label="Ferramentas da fase">${ms.map(m=>`<a href="#exemplos-${m.c.toLowerCase()}" ${m===cur?'aria-current="page"':''}>${esc(m.n)}</a>`).join('')}</nav>${exStory(cur)}<div class="pn">${prev?`<a href="#exemplos-${prev.c.toLowerCase()}">← ${esc(prev.n)}</a>`:'<span></span>'}${next?`<a href="#exemplos-${next.c.toLowerCase()}">${esc(next.n)} →</a>`:''}</div></section>`)}</div></section>`}
+function planos(){
+ return `<section class="band slim"><div class="wrap"><div class="ttl" style="text-align:center"><h1>Escolha o seu plano</h1><p style="margin-inline:auto">Todos os planos incluem as ${M.length} ferramentas, os exemplos e o assistente de IA. A diferença é o ritmo.</p></div>
+ <div class="plans">${PL.map(x=>`<div class="plan ${x.id==='completo'?'hi':''}">${x.tag?`<span class="tag">${x.tag}</span>`:''}<h2>${x.n}</h2><div class="big">R$ ${x.p}</div><p class="note">${x.s}</p><ul class="exl">${x.d.map(i=>`<li>${i}</li>`).join('')}</ul><button class="${x.id==='completo'?'pri':''}" data-plan="${x.id}" ${S.plan===x.id?'disabled':''}>${S.plan===x.id?'Seu plano atual':'Assinar '+x.n}</button></div>`).join('')}</div>
+ <div class="two" style="margin-top:28px"><div><h2>O que você recebe</h2><ul class="exl"><li>A trilha de 12 meses: do diagnóstico ao painel de resultados</li><li>${M.length} ferramentas guiadas, com o passo a passo explicado em palavras simples</li><li>Um exemplo completo de cada ferramenta, com a história da Lúcia</li><li>Assistente de IA que explica cada passo e monta rascunhos com dados do seu ramo</li><li>Calculadoras e placares prontos: custo por cliente, orçamento, cenários, funil e metas do trimestre</li></ul></div>
+ <div><h2>Como funciona a liberação</h2><p>No plano Mensal, a trilha abre um mês por vez, sempre na ordem. Se cancelar, você continua vendo e baixando o que já preencheu, mas sem etapas novas e sem o assistente de IA. Assim você não se perde: faz 2 ou 3 ferramentas, coloca em prática e só então avança. No plano Completo, tudo fica liberado desde o primeiro dia.</p><p class="note">No protótipo, assinar libera na hora; na versão final entra o pagamento por Pix, cartão ou boleto.</p></div></div>
+ </div></section>`}
+function locked(m){
+ const ph=PH.find(p=>p.id===m.f),n=mesOf(m.c);
+ return `<section class="band"><div class="wrap"><a class="back" href="#trilha-${n}">← Mês ${n} da trilha</a><span class="meta note">${ph.n} · Mês ${n}</span><h1>${esc(m.n)}</h1><p class="cq" style="font-size:20px">${esc(m.q)}</p><div class="expl"><div><b>Em palavras simples</b><p>${esc(m.d)}</p></div><div><b>Quando usar</b><p>${esc(m.w)}</p></div><div><b>Você recebe</b><p>${esc(m.e)}</p></div></div><h3>O que você vai fazer</h3><ol class="exl">${m.s.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+ <div class="full" style="margin-top:16px"><span>${lock} ${S.plan?`Esta ferramenta libera no <b>mês ${n}</b> da sua trilha.`:'Assine para usar esta ferramenta.'}</span><div class="row">${S.plan?'':'<button class="pri" data-go="#planos">Ver planos</button>'}<button data-go="#exemplos-${m.c.toLowerCase()}">Ver o exemplo da Lúcia</button></div></div></div></section>`}
+function modulo(c){
+ const m=byC[c.toUpperCase()];if(!m)return trilha('');
+ if(!open_(m.c))return locked(m);
+ const ph=PH.find(p=>p.id===m.f),n=mesOf(m.c),sn=S.sn[m.c]||[];
+ return `<section class="band"><div class="wrap"><a class="back" href="#trilha-${n}" style="color:${ph.c}">← Mês ${n} da trilha</a>
+  <span class="meta note">${ph.n} · Mês ${n}</span><h1>${esc(m.n)}</h1><p class="cq" style="font-size:20px">${esc(m.q)}</p><div class="expl"><div><b>Em palavras simples</b><p>${esc(m.d)}</p></div><div><b>Quando usar</b><p>${esc(m.w)}</p></div><div><b>Você recebe</b><p>${esc(m.e)}</p></div></div>
+  <div class="row" style="margin-bottom:18px"><button data-go="#exemplos-${m.c.toLowerCase()}">Ver como a Lúcia fez</button></div>
+  <h2>Faça você mesmo, passo a passo</h2>
+  ${wiz(m,ph)}
+ </div></section>`}
+
+const GUIDE={
+D1:[
+{d:['Pense em seis assuntos: governo e leis, economia, comportamento das pessoas, tecnologia, meio ambiente e regras do seu setor.','Para cada um, escreva uma mudança que você já percebeu no dia a dia (no noticiário, nos clientes, nos fornecedores).','Não precisa ser perfeito: uma linha por assunto já basta.'],x:'Economia: o preço do leite e do café subiu 20% no ano.\nComportamento: mais gente trabalhando de casa e pedindo por aplicativo.\nTecnologia: clientes querem pagar com Pix.\nGoverno: nova regra da prefeitura para mesas na calçada.'},
+{d:['Leia cada mudança e pergunte: isso mexe no meu faturamento ou no meu custo?','Marque MUITO, POUCO ou NADA ao lado de cada uma.','Na dúvida entre duas notas, fique com a mais alta.'],x:'Alta do café: MUITO\nTrabalho em casa e delivery: MUITO\nPix: POUCO\nRegra das mesas na calçada: POUCO'},
+{d:['Fique só com as mudanças marcadas como MUITO (no máximo 5).','Para cada uma, escreva se é uma ameaça ou uma oportunidade.','Escreva uma ação concreta que você pode fazer nos próximos 3 meses.'],x:'1. Alta do café (ameaça): negociar compra trimestral com o torrefador e revisar o preço do expresso.\n2. Trabalho em casa (oportunidade): criar um kit de café para levar e entrar no aplicativo de entregas do bairro.'}],
+D2:[
+{d:['As cinco forças são: concorrentes de hoje, novos concorrentes que podem chegar, produtos que substituem o seu, poder dos fornecedores e poder dos clientes.','Dê nota de 1 (fraca, não me preocupa) a 5 (forte, me aperta) para cada uma.','Responda pensando na sua cidade e no seu tipo de cliente.'],x:'Concorrentes de hoje: 4\nNovos concorrentes: 3\nSubstitutos: 4\nFornecedores: 2\nClientes: 3'},
+{d:['Para cada nota, escreva o motivo em uma frase.','Dê um exemplo real que você já viveu.','Nota alta sem exemplo provavelmente está exagerada: revise.'],x:'Substitutos (4): muita gente troca o café da manhã fora pelo café em cápsula em casa. Dois clientes antigos me disseram isso.\nFornecedores (2): tenho três torrefadores na região e posso trocar sem problema.'},
+{d:['Pegue a força com a nota mais alta.','Escreva uma ou duas formas de ficar menos exposto a ela.','Pense em: fidelizar clientes, ter algo difícil de copiar ou mudar de público.'],x:'Força mais forte: substitutos (café em casa).\nComo me proteger: oferecer o que a cápsula não tem, como atendimento pelo nome, pão de queijo quente e um cartão fidelidade com o 10º café grátis.'}],
+D3:[
+{d:['Pense nos seus 10 melhores clientes. O que eles têm em comum (idade, bairro, profissão, rotina)?','Escreva o que eles querem resolver quando compram de você, não só o produto.','Anote o que mais os incomoda: fila, preço, atendimento, horário.'],x:'Quem é: profissionais de 25 a 45 anos que trabalham perto e passam aqui entre 7h e 9h.\nO que quer: começar bem o dia, rápido, num lugar onde é reconhecido.\nO que incomoda: fila na hora do rush e café que varia de sabor.'},
+{d:['Liste de 3 a 5 lugares onde o seu cliente poderia comprar no seu lugar (inclusive padarias, apps e a própria casa dele).','Para cada um, escreva o que ele faz bem, com honestidade.','Se puder, visite ou compre de cada um antes de escrever.'],x:'Padaria do Zé: barato e abre às 6h.\nRede de cafeterias do shopping: marca conhecida e Wi-Fi bom.\nCafé em cápsula em casa: prático e sem sair de casa.'},
+{d:['Escreva 3 coisas em que você é realmente bom (que clientes elogiam).','Escreva 3 limites: o que falta, o que custa caro, o que você não consegue fazer.','Termine com uma frase: onde o desejo do cliente encontra uma força minha que o concorrente não tem.'],x:'Forças: café de qualidade, equipe que conhece os clientes pelo nome, localização perto dos escritórios.\nLimites: só 12 lugares, não tenho delivery, fecho às 18h.\nOportunidade: café rápido e pessoal para quem trabalha perto, algo que a rede e a padaria não oferecem.'}],
+D4:[
+{d:['Escreva, em ordem, tudo o que acontece desde a compra de matéria-prima até o cliente voltar.','Use verbos simples: comprar, receber, guardar, produzir, vender, entregar, atender depois.','De 5 a 8 etapas é o ideal.'],x:'1. Comprar café, leite e pães\n2. Receber e guardar\n3. Preparar a vitrine às 6h30\n4. Atender e preparar os pedidos\n5. Cobrar\n6. Limpar e fechar\n7. Postar no Instagram e responder mensagens'},
+{d:['Para cada etapa, anote quanto custa por mês (aproximado) e quanto tempo toma.','Se não souber o custo, estime e marque "a confirmar".','Some no fim para ver o total.'],x:'Comprar: R$ 9.000/mês, 3 horas por semana\nPreparar a vitrine: 1 hora por dia\nAtender: 2 funcionários, R$ 6.000/mês\nInstagram: 30 minutos por dia (eu mesma)'},
+{d:['Marque com TRAVA as etapas onde há fila, desperdício, erro ou demora.','Marque com MELHORA onde uma mudança simples traria ganho.','Escolha uma única etapa para melhorar primeiro.'],x:'TRAVA: atender entre 7h30 e 8h30 (fila de 10 minutos).\nMELHORA: deixar pedidos pelo WhatsApp para retirar sem fila.\nPrimeiro: testar a retirada rápida por 30 dias.'}],
+D5:[
+{d:['Liste tudo de bom que a empresa tem: ponto, equipe, receita, marca, clientes fiéis, fornecedor, conhecimento.','Pense no que os clientes elogiam e no que seria difícil perder.','De 5 a 8 itens.'],x:'1. Ponto perto de 3 prédios comerciais\n2. Receita própria de pão de queijo\n3. Equipe que sabe o nome dos clientes\n4. Lista de 400 clientes no WhatsApp\n5. Máquina de expresso profissional'},
+{d:['Para cada item, responda SIM ou NÃO: Gera valor para o cliente? É raro (poucos têm)? É difícil de copiar? A empresa sabe usar bem?','Seja exigente com "difícil de copiar".','Escreva as respostas ao lado de cada item.'],x:'Receita de pão de queijo: valor SIM, raro SIM, difícil de copiar SIM, uso bem NÃO (só vendo de manhã).\nMáquina de expresso: valor SIM, raro NÃO.\nLista no WhatsApp: valor SIM, raro SIM, difícil de copiar SIM, uso bem NÃO (quase não mando nada).'},
+{d:['Quatro SIM: é uma vantagem forte. PROTEJA.','SIM nas três primeiras, mas NÃO em "uso bem": é dinheiro parado. APROVEITE MELHOR.','Parou no primeiro ou segundo SIM: é básico do mercado. Mantenha sem gastar demais.'],x:'Proteger: equipe que conhece os clientes.\nAproveitar melhor: pão de queijo (vender o dia todo e congelado) e lista do WhatsApp (oferta semanal).\nManter: máquina de expresso.'}],
+D6:[
+{d:['Escolha de 6 a 10 clientes que compraram nos últimos 3 meses (bons e alguns que sumiram).','Convide com uma mensagem simples e ofereça um agrado (um café grátis, um desconto).','Marque 30 minutos, presencial ou por vídeo.'],x:'Mensagem: "Oi, Ana! Estou melhorando o Café da Praça e queria ouvir você por 20 minutos. Em troca, o próximo café é por nossa conta. Pode ser quinta às 10h?"\nConfirmados: Ana, Rafael, Joana, Pedro, Carla, Marcos.'},
+{d:['Peça autorização para gravar o áudio.','Pergunte sobre a última vez que compraram: o que estava acontecendo, por que escolheram você, o que quase fez desistir.','Evite perguntar "você gostaria de…". Peça histórias reais. Cole aqui o resumo ou os principais trechos.'],x:'Rafael: "Passo aqui porque às 8h preciso começar o dia bem, e aqui é rápido e alguém sabe meu nome. Quase fui para a padaria quando a fila ficou grande."\nJoana: "Venho para fazer reunião com cliente; preciso de um lugar calmo."'},
+{d:['Junte o que se repetiu nas conversas.','Escreva três listas: o que o cliente quer resolver (a "tarefa"), o que o incomoda e o que o deixa feliz.','Destaque a tarefa mais citada: ela é o verdadeiro motivo da compra.'],x:'Tarefa principal: começar o dia bem, rápido e sendo reconhecido.\nOutra tarefa: ter um lugar calmo para reuniões curtas.\nIncomoda: fila, barulho na hora do almoço.\nDeixa feliz: ser chamado pelo nome, o pão de queijo quente.'}],
+D7:[
+{d:['Forças e Fraquezas são coisas de dentro da empresa. Oportunidades e Ameaças vêm de fora.','Escreva de 3 a 5 itens em cada quadro.','Aproveite o que você já escreveu no 3C, no PESTEL e nas Cinco Forças.'],x:'Forças: equipe acolhedora; pão de queijo próprio.\nFraquezas: sem delivery; poucos lugares.\nOportunidades: trabalho remoto aumentou pedidos de kit; empresas vizinhas fazem reuniões.\nAmeaças: alta do café; nova rede abrindo no bairro.'},
+{d:['Faça quatro cruzamentos: Força + Oportunidade (atacar), Força + Ameaça (defender), Fraqueza + Oportunidade (corrigir), Fraqueza + Ameaça (evitar).','Para cada cruzamento, pergunte: o que dá para fazer juntando essas duas coisas?','Uma ideia por cruzamento já é suficiente.'],x:'Força + Oportunidade: vender café da manhã para reuniões das empresas vizinhas.\nForça + Ameaça: reforçar o atendimento pelo nome para não perder cliente para a rede.\nFraqueza + Oportunidade: entrar num app de entrega para os kits.\nFraqueza + Ameaça: comprar café com contrato trimestral.'},
+{d:['Transforme as ideias em ações com verbo, responsável e prazo.','Fique com 4 a 8 ações no máximo.','Marque as 2 que você faz primeiro.'],x:'1. (Primeiro) Montar cardápio de café para reuniões e oferecer a 5 empresas, Marta, até 15/02.\n2. (Primeiro) Fechar contrato trimestral com o torrefador, Marta, até 31/01.\n3. Testar app de entrega por 60 dias, Bruno, a partir de março.'}],
+E1:[
+{d:['Escreva em uma frase aonde você quer que a empresa esteja daqui a 2 ou 3 anos.','Use algo que dê para medir ou enxergar.','Evite frases genéricas como "ser referência".'],x:'Em 2 anos, ser o café de escolha de quem trabalha no centro, com 60% das vendas vindo de clientes que voltam toda semana.'},
+{d:['Onde jogar: quais clientes, quais bairros ou regiões e quais canais (loja, app, WhatsApp, empresas).','Onde NÃO jogar: diga também o que você vai recusar. Isso é tão importante quanto.','Seja específico.'],x:'Onde jogar: profissionais do centro, de 7h a 11h; empresas vizinhas para reuniões; retirada rápida pelo WhatsApp.\nOnde não jogar: festas e eventos grandes; competir em preço com a padaria; abrir à noite.'},
+{d:['Por que vão te escolher: o motivo que faz o cliente preferir você ao concorrente.','Escreva as 2 ou 3 coisas que a empresa precisa saber fazer muito bem para cumprir essa promessa.','Confira se isso combina com o que o cliente disse nas entrevistas.'],x:'Por que me escolhem: café bom, rápido e com atendimento pelo nome.\nPreciso saber fazer: preparar um pedido em menos de 3 minutos; lembrar os clientes (cadastro com preferências); manter o sabor sempre igual.'}],
+E2:[
+{d:['Monte uma tabela simples com você e 2 ou 3 concorrentes.','Compare o preço do produto principal e dê uma nota de qualidade de 1 a 5 (na visão do cliente).','Use preços reais, de cardápio ou site.'],x:'Expresso: Café da Praça R$ 7 (qualidade 5); Padaria do Zé R$ 4 (qualidade 3); Rede do shopping R$ 9 (qualidade 4).'},
+{d:['As três posições são: MAIS BARATO (vencer no preço), DIFERENTE (cobrar mais por algo único) ou FOCO (atender muito bem um grupo pequeno).','Escolha só uma. Tentar ser tudo ao mesmo tempo é o erro mais comum.','Escreva por que escolheu.'],x:'Escolha: FOCO com diferenciação, no profissional do centro que quer um café bom e rápido de manhã. Não consigo ser o mais barato e não quero ser para todo mundo.'},
+{d:['Liste o que precisa mudar em produto, preço, atendimento, comunicação e custos para combinar com a posição escolhida.','Liste também o que você vai parar de fazer.','De 3 a 6 itens.'],x:'Mudar: cardápio enxuto com o que sai rápido; combo "café + pão de queijo" a R$ 14; cadastro de preferências.\nParar: promoções de preço baixo no fim de semana.'}],
+E3:[
+{d:['Liste de 6 a 10 coisas que todo mundo no seu ramo oferece e que o cliente leva em conta (preço, variedade, ambiente, Wi-Fi, horário, rapidez…).','Use as palavras do cliente.','Inclua coisas que você acha que ninguém valoriza.'],x:'Preço, variedade do cardápio, ambiente para ficar horas, Wi-Fi, rapidez, atendimento pessoal, horário estendido, café especial.'},
+{d:['Para cada item, dê uma nota de 1 a 5 para você e para o concorrente principal.','A "curva" é só a linha que liga essas notas. Se as duas linhas são parecidas, você está igual a todo mundo.','Escreva as notas lado a lado.'],x:'Item: Café da Praça / Rede\nPreço: 3 / 2\nVariedade: 3 / 5\nAmbiente para ficar horas: 2 / 5\nRapidez: 4 / 2\nAtendimento pessoal: 5 / 2\nCafé especial: 5 / 3'},
+{d:['ELIMINAR: o que o ramo oferece e o seu cliente não valoriza.','REDUZIR: o que pode ficar abaixo do padrão sem perder cliente.','AUMENTAR e CRIAR: o que vai muito além do padrão e o que ninguém oferece ainda.'],x:'Eliminar: cardápio de almoço.\nReduzir: variedade de doces.\nAumentar: rapidez (pedido em 3 minutos).\nCriar: "seu café de sempre", que a equipe começa a preparar quando você entra.'}],
+E4:[
+{d:['Escreva todas as ideias de crescimento que já passaram pela sua cabeça, sem filtrar.','Inclua ideias de vender mais para quem já é cliente.','De 5 a 10 ideias.'],x:'Cartão fidelidade; café para reuniões de empresas; kit de café para casa; abrir segunda loja; vender pão de queijo congelado; cursos de barista.'},
+{d:['Os quatro caminhos são: 1) Mais do mesmo para os mesmos clientes. 2) Produto novo para os mesmos clientes. 3) Mesmo produto para clientes novos. 4) Produto novo para clientes novos.','Coloque cada ideia em um caminho.','O caminho 1 é o de menor risco e o 4 é o de maior.'],x:'1. Mais do mesmo: cartão fidelidade.\n2. Produto novo: pão de queijo congelado, kit para casa.\n3. Clientes novos: café para reuniões de empresas.\n4. Os dois novos: segunda loja, cursos de barista.'},
+{d:['Comece pelo caminho de menor risco que tenha bom potencial.','Escolha 1 ou 2 ideias para os próximos 6 meses.','Diga o que precisa estar pronto antes de partir para a ideia seguinte.'],x:'Agora: cartão fidelidade (caminho 1) e café para reuniões (caminho 3).\nDepois, se der certo: pão de queijo congelado.\nSegunda loja: só quando a primeira estiver com 70% dos clientes voltando.'}],
+E5:[
+{d:['Liste seus produtos ou linhas principais (de 4 a 8).','Para cada um, anote quanto vende por mês e se está crescendo, parado ou caindo em relação ao ano passado.','Use números do caixa ou do sistema de vendas.'],x:'Expresso: R$ 12 mil/mês, parado\nPão de queijo: R$ 6 mil/mês, crescendo 30%\nBolos: R$ 2 mil/mês, caindo\nKit para casa: R$ 800/mês, crescendo 80%'},
+{d:['O mapa tem quatro casas. ESTRELA: vende muito e cresce. VACA LEITEIRA: vende muito e está parado. INTERROGAÇÃO: vende pouco e cresce. ABACAXI: vende pouco e não cresce.','Coloque cada produto em uma casa.','Na dúvida, compare com a média dos seus produtos.'],x:'Estrela: pão de queijo.\nVaca leiteira: expresso.\nInterrogação: kit para casa.\nAbacaxi: bolos.'},
+{d:['Estrela: invista para continuar crescendo.','Vaca leiteira: mantenha com cuidado e use o dinheiro dela para financiar o resto.','Interrogação: teste com pouco dinheiro. Abacaxi: corte ou simplifique.'],x:'Investir: pão de queijo (forno maior, vender o dia todo).\nManter: expresso.\nTestar: kit para casa por 3 meses.\nCortar: reduzir de 6 para 2 tipos de bolo.'}],
+E6:[
+{d:['Divida os seus clientes (e os que você ainda não tem) em grupos que querem coisas diferentes.','Use momento de uso, necessidade ou rotina, e não só idade.','De 3 a 5 grupos, com um nome para cada.'],x:'1. "Pressa da manhã": quer café rápido antes do trabalho.\n2. "Reunião": precisa de lugar calmo para conversar.\n3. "Fim de semana em família": quer passear e comer bem.\n4. "Café em casa": quer levar café bom para casa.'},
+{d:['Para cada grupo, avalie: é grande o suficiente? Eu consigo atender bem? O concorrente já atende melhor?','Escolha de 1 a 3 grupos.','Diga por que deixou os outros de fora.'],x:'Escolhidos: "Pressa da manhã" (grande, atendo bem) e "Reunião" (pouca concorrência).\nFora: "Fim de semana em família", porque a rede do shopping atende melhor e eu fecho no domingo.'},
+{d:['Use o modelo: Para [grupo], que [necessidade], o [sua marca] é o [categoria] que [benefício principal], porque [prova].','Leia em voz alta: precisa soar natural.','Teste a frase com 3 clientes.'],x:'Para quem trabalha no centro e precisa começar bem o dia, o Café da Praça é o café de bairro que te serve rápido e pelo nome, porque a nossa equipe já sabe o seu pedido de sempre.'}],
+T1:[
+{d:['Use o grupo de clientes escolhido no STP.','Escreva três listas: TAREFAS (o que ele quer resolver), DORES (o que atrapalha ou irrita) e GANHOS (o que deixaria feliz).','De 3 a 5 itens em cada uma.'],x:'Tarefas: tomar café antes do trabalho; fazer uma reunião rápida.\nDores: fila; café que varia; não achar mesa.\nGanhos: ser reconhecido; pedir sem esperar; ter um lugar tranquilo.'},
+{d:['Escreva três listas sobre você: o que você OFERECE (produtos e serviços), o que ALIVIA as dores e o que CRIA os ganhos.','Cada alívio deve responder a uma dor da lista anterior.','Seja concreto: diga como, e não só o quê.'],x:'Oferece: expresso, pão de queijo, combo da manhã, reserva de mesa.\nAlivia: pedido pelo WhatsApp com retirada sem fila; receita padronizada.\nCria: "seu café de sempre"; mesa reservada para reunião.'},
+{d:['Ligue cada dor e cada ganho a um item seu. O que ficar sem par mostra uma lacuna.','Escreva a frase da proposta de valor em até 2 linhas.','Use a frase no Instagram, na vitrine e no WhatsApp.'],x:'Lacuna: falta tomada nas mesas para quem faz reunião.\nFrase: "Seu café de sempre, pronto em 3 minutos, sem fila, por quem sabe o seu nome."'}],
+T2:[
+{d:['Os 7 pontos são: Produto, Preço, Praça (onde vende), Promoção (comunicação), Pessoas, Processos e Ambiente.','Para cada um, descreva como está hoje em uma linha.','Pergunte: isso combina com o meu posicionamento?'],x:'Produto: cardápio grande demais. Não combina.\nPreço: expresso a R$ 7. Combina.\nPraça: só loja. Falta retirada rápida.\nPromoção: Instagram sem frequência.\nPessoas: equipe ótima.\nProcessos: pedido demora na hora do rush.\nAmbiente: aconchegante, mas sem tomadas.'},
+{d:['Para cada ponto que não combina, escreva o que mudar.','Uma mudança por ponto, a mais importante.','Prefira mudanças pequenas e rápidas.'],x:'Produto: reduzir para 12 itens.\nPraça: retirada pelo WhatsApp.\nPromoção: 3 posts por semana com clientes reais.\nProcessos: deixar o combo pré-montado entre 7h e 9h.\nAmbiente: instalar 6 tomadas.'},
+{d:['Para cada mudança, escreva quem é responsável e a data limite.','Coloque na agenda.','Reveja a lista toda semana até tudo estar feito.'],x:'Cardápio enxuto: Marta, 20/01\nRetirada pelo WhatsApp: Bruno, 31/01\nPosts: Carla, a partir de 15/01\nTomadas: eletricista, 10/02'}],
+T3:[
+{d:['Escreva as etapas pelas quais o cliente passa: conhece, se interessa, visita ou pede, compra, volta e indica.','Use as etapas do seu negócio (pode ser online ou presencial).','De 4 a 6 etapas.'],x:'1. Passa na frente ou vê no Instagram\n2. Entra ou manda mensagem\n3. Compra pela primeira vez\n4. Volta na mesma semana\n5. Vira cliente fixo (4 ou mais vezes por mês)'},
+{d:['Estime quantas pessoas passam por cada etapa em um mês.','Use o que você tem: caixa, Instagram, WhatsApp, cartão fidelidade. Se precisar, estime e marque "a confirmar".','Calcule quantos % passam de uma etapa para a outra.'],x:'Veem: 3.000 (Instagram + calçada)\nEntram: 600 (20%)\nCompram: 540 (90%)\nVoltam na semana: 160 (30%)\nViram fixos: 80 (50%)'},
+{d:['O maior furo é a etapa onde a porcentagem cai mais.','Escreva 2 ou 3 ações para tapar esse furo.','Defina o número que você quer alcançar em 3 meses.'],x:'Maior furo: só 30% voltam na mesma semana.\nAções: cartão fidelidade na primeira compra; mensagem no WhatsApp 3 dias depois com um mimo; lembrar o nome e o pedido.\nMeta: subir de 30% para 45% em 3 meses.'}],
+T4:[
+{d:['Liste ideias pequenas que podem melhorar um número (vendas, retorno, ticket).','Cada ideia deve caber num teste de 2 a 4 semanas.','De 5 a 10 ideias.'],x:'1. Combo da manhã a R$ 14\n2. Mensagem de "sentimos sua falta" depois de 15 dias\n3. Placa na calçada com o pão de queijo saindo\n4. Café grátis no aniversário\n5. Post diário às 7h'},
+{d:['Para cada ideia, dê nota de 1 a 10 para: IMPACTO (quanto pode melhorar), CONFIANÇA (quanto você acredita que funciona) e FACILIDADE (quão fácil é fazer).','Some as três notas.','A ideia com maior soma vai primeiro.'],x:'Combo da manhã: 8 + 7 + 9 = 24\nMensagem de 15 dias: 6 + 6 + 9 = 21\nPlaca na calçada: 5 + 5 + 10 = 20'},
+{d:['Antes de começar, escreva o número que vai medir e o resultado que você espera.','Rode um teste por vez, de 2 a 4 semanas.','No fim, anote o resultado e a decisão: manter, ajustar ou abandonar.'],x:'Teste: combo da manhã por 3 semanas.\nMedida: valor médio da compra entre 7h e 9h.\nEsperado: de R$ 11 para R$ 13.\nResultado: R$ 13,50.\nDecisão: manter e colocar no cardápio fixo.'}],
+X1:[
+{d:['O objetivo é uma frase que inspira e diz aonde chegar neste trimestre.','Escolha de 2 a 3, no máximo. Mais que isso dispersa.','Use os resultados das ferramentas anteriores.'],x:'1. Fazer o cliente da manhã voltar toda semana.\n2. Abrir o canal de empresas.'},
+{d:['Para cada objetivo, defina de 2 a 4 números que provam que ele foi alcançado (os "resultados-chave").','Cada número tem valor inicial e meta.','Use números que você consegue medir toda semana.'],x:'Objetivo 1: clientes que voltam na semana de 30% para 45%; cartões fidelidade de 0 para 300.\nObjetivo 2: empresas atendidas de 0 para 5; faturamento de reuniões de R$ 0 para R$ 3.000/mês.'},
+{d:['Escolha um dia fixo da semana para atualizar os números.','Use o placar abaixo: troque os exemplos pelos seus.','Chegar a 70% da meta já é um bom resultado.'],x:'Toda segunda às 9h, Marta atualiza o placar e manda print no grupo da equipe.'}],
+X2:[
+{d:['De todas as metas, escolha UMA que, se não for cumprida, faz o resto perder importância.','Escreva no formato: de X para Y até [data].','Uma só. Esse é o segredo do método.'],x:'Subir os clientes que voltam na semana de 30% para 45% até 31 de março.'},
+{d:['Defina 2 ou 3 atitudes que a equipe pode fazer toda semana e que empurram essa meta.','São coisas que a equipe controla (ligar, oferecer, mandar), e não resultados.','Coloque um número em cada atitude.'],x:'1. Oferecer o cartão fidelidade a 100% dos clientes novos.\n2. Mandar 30 mensagens de "sentimos sua falta" por semana.\n3. Anotar o pedido de sempre de 10 clientes novos por semana.'},
+{d:['Monte um placar simples e visível (quadro na parede ou planilha).','Marque uma reunião semanal de 15 minutos, sempre no mesmo dia.','Na reunião, cada pessoa diz o que fez, olha o placar e assume um compromisso para a próxima semana.'],x:'Placar: quadro branco atrás do balcão com a % de retorno e as 3 atitudes.\nReunião: segunda às 6h45, 15 minutos, em pé.'}],
+X3:[
+{d:['Os quatro tipos de indicador são: FINANCEIRO (dinheiro), CLIENTE (satisfação e retorno), PROCESSOS (como a empresa funciona) e APRENDIZADO (equipe e melhorias).','Escreva como um leva ao outro, de baixo para cima.','Uma linha de cada é suficiente.'],x:'Aprendizado: equipe treinada em atendimento pelo nome\n→ Processos: pedido pronto em 3 minutos\n→ Cliente: mais clientes voltando toda semana\n→ Financeiro: faturamento e lucro maiores'},
+{d:['Escolha de 2 a 3 números para cada tipo.','Prefira números que você já consegue medir.','Para cada um, escreva a meta.'],x:'Financeiro: faturamento mensal (R$ 30 mil); margem (25%).\nCliente: retorno na semana (45%); nota no Google (4,8).\nProcessos: tempo de preparo (3 minutos).\nAprendizado: treinamentos no mês (2).'},
+{d:['Junte os números num só lugar: uma planilha já serve. Ferramentas grátis como Looker Studio deixam tudo em gráficos.','Defina quem atualiza e quando.','Olhe o painel uma vez por mês com calma.'],x:'Planilha no Google com uma aba por tipo de indicador, atualizada por Marta todo dia 5, e um resumo em gráfico no Looker Studio.'}],
+X4:[
+{d:['Abra o placar das metas (OKRs) e os números do trimestre.','Para cada meta, escreva onde chegou e a porcentagem da meta.','Seja honesta: o objetivo é aprender, não se cobrar.'],x:'Retorno na semana: chegou a 41% (meta 45%), 73% da meta.\nEmpresas atendidas: 3 (meta 5), 60%.\nCartões fidelidade: 340 (meta 300), 113%.'},
+{d:['Para cada meta, responda: o que funcionou? O que não funcionou? Por quê?','Anote também surpresas que você não esperava.','De 3 a 6 aprendizados.'],x:'Funcionou: cartão fidelidade, que os clientes adoraram.\nNão funcionou: ligar para empresas. Funcionou melhor visitar pessoalmente.\nSurpresa: o kit para casa vendeu bem no Natal.'},
+{d:['Decida o que continua, o que muda e o que para no próximo trimestre.','Escolha no máximo 3 metas novas.','Atualize a ferramenta de OKRs com elas.'],x:'Continua: meta de retorno (agora 50%).\nMuda: empresas, com visitas em vez de ligações, meta de 6.\nNovo: kit para casa, de R$ 800 para R$ 2.500/mês.'}],
+F1:[
+{d:['Para cada canal (Instagram pago, panfleto, app, indicação…), anote quanto gastou no mês.','Anote quantos clientes novos vieram de cada um. Pergunte "como nos conheceu?" no caixa.','Use a calculadora abaixo: troque os números de exemplo pelos seus.'],x:'Instagram pago: R$ 600, 40 clientes novos.\nPanfleto: R$ 300, 6 clientes novos.\nIndicação (café grátis para quem indica): R$ 200, 25 clientes novos.'},
+{d:['CAC = gasto ÷ clientes novos. É quanto custa conquistar um cliente.','LTV = quanto o cliente deixa de lucro durante todo o tempo que fica com você.','Payback = em quantos meses o cliente devolve o que custou. A calculadora faz as contas.'],x:'Instagram: CAC R$ 15; LTV R$ 180; payback 1 mês.\nPanfleto: CAC R$ 50; LTV R$ 120; payback 5 meses.\nIndicação: CAC R$ 8; LTV R$ 220; payback menos de 1 mês.'},
+{d:['O melhor canal tem LTV pelo menos 3 vezes maior que o CAC e payback curto.','Tire dinheiro do pior canal e coloque no melhor.','Teste por 1 mês e refaça as contas.'],x:'Cortar o panfleto (R$ 300) e colocar R$ 200 em indicação e R$ 100 em Instagram. Refazer as contas em 30 dias.'}],
+F2:[
+{d:['Escolha um jeito simples de saber de onde veio cada venda: cupom diferente por canal, link do WhatsApp por canal ou a pergunta "como nos conheceu?".','Use o mesmo jeito em todas as ações por pelo menos 1 mês.','Anote numa planilha.'],x:'Cupom AURORA-INSTA no Instagram, AURORA-APP no app e pergunta no caixa para quem não usa cupom.'},
+{d:['Para cada ação, calcule: (lucro que ela trouxe − quanto custou) ÷ quanto custou.','Use o lucro (venda menos custo do produto), e não só a venda.','Resultado acima de 0 é lucro; abaixo de 0 é prejuízo.'],x:'Instagram: lucro R$ 1.500, custo R$ 600, retorno de 150%.\nApp de entrega: lucro R$ 400, custo R$ 500 (taxas), retorno de −20%.'},
+{d:['Corte ou ajuste as ações com retorno negativo.','Coloque mais dinheiro nas de maior retorno, aos poucos.','Repita a conta todo mês.'],x:'Pausar o app de entrega ou renegociar a taxa. Aumentar o Instagram de R$ 600 para R$ 800 e medir de novo.'}],
+F3:[
+{d:['Esta é uma ferramenta avançada, para quem já investe em vários canais há bastante tempo.','Junte, semana a semana, 2 anos de vendas e de quanto gastou em cada canal.','Inclua feriados e promoções, que também mexem nas vendas.'],x:'Planilha com 104 semanas: vendas, gasto em Instagram, em panfleto, em app, e uma coluna marcando feriados e promoções.'},
+{d:['O modelo calcula quanto cada canal contribuiu para as vendas.','Ferramentas grátis: Robyn (da Meta) e Meridian (do Google). Precisam de alguém que saiba um pouco de programação.','Se não tiver essa pessoa, peça ajuda ao assistente para entender os resultados.'],x:'Resultado do modelo: Instagram explica 18% das vendas; indicação 12%; panfleto 2%; o resto é venda que viria de qualquer jeito.'},
+{d:['Use o simulador do modelo para testar divisões diferentes da mesma verba.','Escolha a divisão que traz mais vendas pelo mesmo dinheiro.','Aplique aos poucos e compare com o que o modelo previu.'],x:'Simulação: tirar o panfleto e dividir entre Instagram e indicação daria +6% de vendas com o mesmo gasto.'}],
+F4:[
+{d:['Comece pela meta de vendas do ano e quanto vem de clientes que já tem.','A diferença é o que precisa vir de clientes novos.','Divida pelo valor que um cliente novo deixa no ano.'],x:'Meta: R$ 400 mil. Clientes atuais trazem R$ 320 mil. Faltam R$ 80 mil. Cada cliente novo deixa cerca de R$ 400/ano, então preciso de 200 clientes novos.'},
+{d:['Divida os clientes novos entre os canais que funcionam.','Multiplique pelo custo de conquistar um cliente em cada canal (o CAC da ferramenta de Unit Economics).','Some tudo: esse é o orçamento.'],x:'Indicação: 100 clientes × R$ 8 = R$ 800\nInstagram: 80 × R$ 15 = R$ 1.200\nEmpresas (visitas): 20 × R$ 40 = R$ 800\nTotal: R$ 2.800 no ano'},
+{d:['Separe de 10% a 20% a mais para testar coisas novas.','Defina em que mês cada valor será gasto.','Se a meta mudar, refaça a conta.'],x:'Reserva para testes: R$ 500 (cerca de 18%).\nOrçamento total: R$ 3.300, dividido em R$ 275 por mês.'}],
+F5:[
+{d:['Escolha os 3 ou 4 números que mais movem o seu faturamento.','Normalmente são: quantas pessoas chegam, quantas compram, quanto gastam e quantas vezes voltam.','Anote o valor atual de cada um.'],x:'Clientes por dia: 180\nTicket médio: R$ 16\nDias abertos por mês: 26\nCusto fixo: R$ 38 mil por mês\nCusto do produto: 40% da venda\nCaixa hoje: R$ 15 mil'},
+{d:['Monte três versões do ano: BOM, NORMAL e RUIM.','Mude os números-chave em cada um (por exemplo, +10%, igual e −20%).','Calcule o faturamento e o que sobra no caixa em cada mês.'],x:'Normal: 180 clientes por dia, faturamento de R$ 74,9 mil e sobra de R$ 6,9 mil por mês.\nBom (+10%): R$ 82,4 mil, sobra R$ 11,4 mil.\nRuim (−20%): R$ 59,9 mil, faltam R$ 2,1 mil por mês.'},
+{d:['No cenário RUIM, encontre o mês em que o caixa fica mais apertado.','Defina com antecedência o que fazer se o ruim acontecer: cortar o quê, adiar o quê.','Guarde uma reserva para esse mês.'],x:'Cenário ruim: faltam R$ 2,1 mil por mês e o caixa de R$ 15 mil acaba no 8º mês.\nPlano: se as vendas caírem dois meses seguidos, adiar a compra do forno e reduzir o horário da tarde; guardar mais R$ 8 mil de reserva.'}],
+F6:[
+{d:['Ferramenta avançada: serve para saber quanto o plano aumenta o valor da empresa (útil para sócios, investidores ou venda).','Projete, ano a ano, por 5 anos, quanto dinheiro extra o plano gera.','Use a ferramenta de Projeção com Cenários como base.'],x:'Caixa extra gerado pelo plano: ano 1 R$ 20 mil; ano 2 R$ 35 mil; ano 3 R$ 45 mil; ano 4 R$ 50 mil; ano 5 R$ 55 mil.'},
+{d:['A taxa de desconto mostra que dinheiro no futuro vale menos que dinheiro hoje, por causa do risco e dos juros.','Para pequenos negócios, costuma ficar entre 15% e 25% ao ano.','Quanto maior o risco do negócio, maior a taxa.'],x:'Taxa escolhida: 20% ao ano (negócio pequeno, com só uma loja).'},
+{d:['Traga cada ano para o valor de hoje: valor ÷ (1 + taxa) elevado ao número do ano.','Some todos os anos.','Peça ao assistente para conferir a conta.'],x:'Valor de hoje do plano: cerca de R$ 113 mil. É quanto o plano acrescenta ao valor da empresa.'}]
+};
+const TOOLSTEP={F1:1,X1:2,F4:1,F5:1,T3:1};
+const ORD=TR.flatMap(x=>x.c);
+function nextTool(c){const i=ORD.indexOf(c);return i>=0&&i<ORD.length-1?byC[ORD[i+1]]:null}
+function sheet(m){const sn=S.sn[m.c]||[];return m.s.map((s,i)=>`<div class="shi"><b>${i+1}. ${esc(s)}</b><p>${sn[i]&&sn[i].trim()?esc(sn[i]):'<em class="note">Ainda em branco. Volte a este passo para preencher.</em>'}</p></div>`).join('')}
+function wiz(m,ph){
+ const n=m.s.length,sn=S.sn[m.c]||[],k=Math.min(S.stp?.[m.c]??0,n),filled=sn.filter(x=>x&&x.trim()).length;
+ const chips=`<div class="wz" style="--pc:${ph.c}">${m.s.map((s,i)=>`<button data-stp="${m.c}" data-i="${i}" class="${i===k?'on':''} ${sn[i]&&sn[i].trim()?'ok':''}"><span>${sn[i]&&sn[i].trim()?'✓':i+1}</span>Passo ${i+1}</button>`).join('')}<button data-stp="${m.c}" data-i="${n}" class="${k===n?'on':''}"><span>★</span>Resultado</button></div>`;
+ if(k<n){const s=m.s[k];return `${chips}<div class="stp" style="--pc:${ph.c}"><div class="sh"><span>${k+1}</span><div><small>Passo ${k+1} de ${n}</small><h3>${esc(s)}</h3></div></div>
+  ${GUIDE[m.c]?.[k]?`<div class="how"><b>Como fazer</b><ol>${GUIDE[m.c][k].d.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div><details class="exr"><summary>Ver um exemplo de resposta</summary><p class="note">Exemplo do Café da Praça, um pequeno café de bairro fictício. Use como inspiração, com os dados da sua empresa.</p><p class="exa">${esc(GUIDE[m.c][k].x)}</p></details>`:''}
+  <label for="sn-${m.c}-${k}">Sua resposta</label><textarea id="sn-${m.c}-${k}" data-sn="${m.c}" data-i="${k}" placeholder="Escreva aqui, do seu jeito. Tópicos curtos já bastam. Se travar, clique em Me explique este passo.">${esc(sn[k]||'')}</textarea>
+  <div class="row" style="margin-top:8px"><button data-help="${m.c}" data-i="${k}">Me explique este passo</button></div><div class="out" id="help-${m.c}-${k}" aria-live="polite"></div>
+  ${tool(m)&&k===TOOLSTEP[m.c]?`<div class="tbox">${tool(m)}</div>`:''}
+  <div class="row wnav">${k>0?`<button data-stp="${m.c}" data-i="${k-1}">← Passo ${k}</button>`:'<span></span>'}<button class="pri" data-stp="${m.c}" data-i="${k+1}">${k+1<n?`Salvar e ir para o passo ${k+2} →`:'Salvar e ver o meu resultado →'}</button></div></div>
+  ${filled?`<div class="sofar"><h3>Seu resultado até aqui</h3>${sheet(m)}</div>`:''}`}
+ const nx=nextTool(m.c),nxOpen=nx&&open_(nx.c);
+ return `${chips}<div class="rsl" style="--pc:${ph.c}"><small>Resultado · ${esc(m.n)}</small><h3>${esc(m.e)}</h3><p class="note">${filled} de ${n} passos preenchidos.${filled<n?' Clique num passo acima para completar o que falta.':''}</p>${sheet(m)}
+  <div class="row noprint" style="margin-top:12px"><button data-pdf="etapa" data-n="${mesOf(m.c)}">Baixar o plano do mês ${mesOf(m.c)} em PDF</button></div></div>
+  ${tool(m)?`<div class="stp" style="--pc:${ph.c}">${tool(m)}</div>`:''}
+  <div class="ai noprint" style="margin-top:18px"><h3>Quer uma versão organizada?</h3><p style="font-size:15px">O assistente lê as suas respostas, organiza o resultado, aponta o que falta e sugere uma ação para esta semana.</p><button class="pri" id="aibtn" data-ai="${m.c}">Montar o resultado final com a IA</button><div class="out" id="aiout" aria-live="polite"></div></div>
+  <div class="next noprint" style="--pc:${ph.c}"><div><small>E agora?</small><h3>${S.done[m.c]?'Ferramenta concluída.':'Conclua esta ferramenta e siga a trilha.'}</h3><p>${nx?`Próxima ferramenta: <b>${esc(nx.n)}</b>${mesOf(nx.c)!==mesOf(m.c)?` (mês ${mesOf(nx.c)} da trilha${nxOpen?'':', libera no mês '+mesOf(nx.c)})`:''}.`:'Esta é a última ferramenta da trilha. Parabéns!'}</p></div>
+   ${TR[mesOf(m.c)-1].c.at(-1)===m.c?`<p class="note" style="flex-basis:100%;margin:0">Esta é a última ferramenta do mês ${mesOf(m.c)}. Ao concluir, baixe o plano da etapa em PDF.</p>`:''}<div class="row">${TR[mesOf(m.c)-1].c.at(-1)===m.c?`<button data-pdf="etapa" data-n="${mesOf(m.c)}">Baixar o plano do mês ${mesOf(m.c)} (PDF)</button>`:''}<button class="pri" data-fin="${m.c}">${nx?(nxOpen?'Concluir e ir para a próxima →':'Concluir e voltar para a trilha →'):'Concluir a trilha'}</button>${S.done[m.c]?`<button data-done="${m.c}">Reabrir</button>`:''}</div></div>`}
+const JSPDF='https://cdn.jsdelivr.net/npm/jspdf@4.2.1/dist/jspdf.umd.min.js';
+let dl=null;window.claude?.use?.('downloads')?.then(x=>{dl=x}).catch(()=>{});
+function loadPdf(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((ok,no)=>{const s=document.createElement('script');s.src=JSPDF;s.onload=()=>ok(window.jspdf);s.onerror=no;document.head.appendChild(s)})}
+const pclean=t=>String(t??'').replace(/[→]/g,'->').replace(/[←]/g,'<-').replace(/[−–—]/g,'-').replace(/[✓★·]/g,m=>m==='·'?'·':'*').replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff]/g,'');
+function htmlLines(html){const d=document.createElement('div');d.innerHTML=html;const out=[];
+ const tx=e=>{const i=e.querySelector('input');return (i?i.value:e.textContent).replace(/\s+/g,' ').trim()};
+ d.querySelectorAll('h3,table,.res,.fr,p').forEach(e=>{
+  if(e.tagName==='H3'){if(e.parentElement===d)out.push('» '+tx(e));return}
+  if(e.closest('.fr')&&e.tagName==='P')return;
+  if(e.tagName==='TABLE'){const hd=[...e.querySelectorAll('thead th')].map(tx);e.querySelectorAll('tbody tr').forEach(r=>{const c=[...r.children].map(tx);out.push(c.map((v,i)=>!v?'':i&&hd[i]?`${hd[i]}: ${v}`:v).filter(Boolean).join(' | '))})}
+  else if(e.classList.contains('res'))e.querySelectorAll(':scope>div').forEach(x=>{const b=x.querySelector('b');out.push(`${x.firstChild?.textContent?.trim()}: ${b?b.textContent.trim():''}`)});
+  else if(e.classList.contains('fr'))out.push(tx(e.querySelector('.fl b'))+': '+tx(e.querySelector('.fl span')));
+  else if(!e.classList.contains('note'))out.push(tx(e))});
+ return out.filter(Boolean)}
+function calcLines(m){if(m.c==='F1')return htmlLines(ueRes());if(m.c==='X1')return htmlLines(tool(m));if(CDEF[m.c])return htmlLines(calcRes(m.c));return []}
+async function makePdf(kind,n){
+ const J=await loadPdf(),doc=new J.jsPDF({unit:'mm',format:'a4'}),W=210,H=297,L=18,R=W-18,TW=R-L;let y=0;
+ const months=kind==='tudo'?TR.map((x,i)=>i+1).filter(i=>TR[i-1].c.some(c=>open_(c))):[n];
+ const need=h=>{if(y+h>H-18){doc.addPage();y=20}};
+ const text=(t,sz=11,st='normal',col=[30,30,30],gap=1.5)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...col);for(const ln of doc.splitTextToSize(pclean(t),TW)){need(sz*0.45);doc.text(ln,L,y);y+=sz*0.42+gap*0.3}y+=gap};
+ doc.setFont('helvetica','bold');doc.setFontSize(20);const tl=doc.splitTextToSize(pclean(kind==='tudo'?'Meu plano de marketing':`Plano da etapa ${n}: ${TR[n-1].t}`),TW),bh=36+tl.length*8;
+ doc.setFillColor(0,168,98);doc.rect(0,0,W,bh,'F');doc.setTextColor(255,255,255);doc.setFontSize(10);doc.text(pclean('Trato Techs · Planejamento Estratégico de Marketing'),L,13);
+ doc.setFontSize(20);tl.forEach((l,i)=>doc.text(l,L,24+i*8));
+ doc.setFont('helvetica','normal');doc.setFontSize(11);doc.text(pclean(`${S.co}${S.setor?' · '+S.setor:''} · ${new Date().toLocaleDateString('pt-BR')}`),L,bh-8);y=bh+14;
+ for(const mn of months){const tr=TR[mn-1];
+  if(kind==='tudo'){need(40);doc.setFillColor(234,250,242);doc.rect(L-2,y-6,TW+4,10,'F');text(`Mês ${mn} · ${tr.t}`,14,'bold',[0,120,70],2)}
+  for(const c of tr.c){const m=byC[c];if(!m||!open_(c))continue;const sn=S.sn[c]||[];
+   need(20);text(m.n+(S.done[c]?'  (concluída)':''),15,'bold',[11,11,16],1);text(m.q,11,'italic',[90,95,100],2);
+   m.s.forEach((s,i)=>{text(`${i+1}. ${s}`,11,'bold',[30,30,30],0.5);text(sn[i]&&sn[i].trim()?sn[i]:'(ainda em branco)',11,'normal',sn[i]&&sn[i].trim()?[30,30,30]:[150,150,150],2)});
+   const cl=calcLines(m);if(cl.length){text('Números calculados',11,'bold',[0,120,70],0.5);cl.forEach(l=>l.startsWith('» ')?text(l.slice(2),10,'bold',[30,30,30],0.5):text('- '+l,10,'normal',[30,30,30],0.5));y+=2}
+   if(S.ai_res?.[c]){text('Resultado organizado pelo assistente',11,'bold',[0,120,70],0.5);text(S.ai_res[c],10,'normal',[30,30,30],2)}
+   need(6);doc.setDrawColor(220,225,222);doc.line(L,y,R,y);y+=7}
+ }
+ const last=months[months.length-1];if(last<12){text('Próxima etapa',12,'bold',[0,120,70],0.5);text(`Mês ${last+1}: ${TR[last].t}.`,11)}
+ const pages=doc.getNumberOfPages();for(let i=1;i<=pages;i++){doc.setPage(i);doc.setFontSize(8);doc.setTextColor(150,150,150);doc.text(pclean(`Trato Techs · página ${i} de ${pages}`),L,H-8)}
+ return doc}
+async function pdfSave(kind,n,btn){
+
+ btn.disabled=true;const old=btn.textContent;btn.textContent='Montando o PDF…';
+ try{const doc=await makePdf(kind,n);const name=(kind==='tudo'?'plano-completo':`plano-etapa-${n}`)+'-'+(S.co||'empresa').normalize('NFD').replace(/[^\w]+/g,'-').toLowerCase()+'.pdf';
+  if(dl)await dl.save({filename:name,data:doc.output('arraybuffer')});else{const u=URL.createObjectURL(doc.output('blob'));const a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}toast('PDF pronto. Abra o arquivo para imprimir.')}
+ catch(e){toast(e?.code==='declined'?'Download cancelado.':e?.code==='rate_limited'?'Aguarde um instante e tente de novo.':!window.jspdf?'Não foi possível carregar o gerador de PDF. Verifique a internet.':'Não foi possível salvar o PDF agora.')}
+ btn.disabled=false;btn.textContent=old}
+function okrP(k){const d=k.me-k.i;return d?Math.max(0,Math.min(1,(k.a-k.i)/d)):0}
+function ueCalc(r){const cac=r.c?r.g/r.c:0,mm=r.t*r.k*r.m/100,ltv=r.x?mm/(r.x/100):0;return {cac,ltv,rat:cac?ltv/cac:0,pb:mm?cac/(mm/12):0}}
+const CDEF={
+F4:{meta:400000,atual:320000,vc:400,res:18,ch:[{n:'Indicação',p:50,cac:8},{n:'Instagram',p:40,cac:15},{n:'Visitas a empresas',p:10,cac:40}]},
+F5:{cli:180,tk:16,dias:26,fixo:38000,var:40,caixa:15000,bom:10,ruim:20},
+T3:{st:[{n:'Viram a marca (Instagram, calçada)',q:3000},{n:'Entraram ou mandaram mensagem',q:600},{n:'Compraram pela 1ª vez',q:540},{n:'Voltaram na mesma semana',q:160},{n:'Viraram clientes fixos',q:80}]}};
+const pct=v=>(Math.round(v*10)/10).toLocaleString('pt-BR')+'%';
+const nf=v=>Math.round(v).toLocaleString('pt-BR');
+function cv(c){S.calc=S.calc||{};if(!S.calc[c])S.calc[c]=structuredClone(CDEF[c]);return S.calc[c]}
+const cin=(c,f,v,lab,i,num=true)=>`<label class="cf"><span>${lab}</span><input data-calc="${c}" data-f="${f}"${i!=null?` data-i="${i}"`:''} ${num?'type="number" inputmode="decimal"':''} value="${esc(v)}"></label>`;
+function calcRes(c){const v=cv(c);
+ if(c==='F4'){const falta=Math.max(0,v.meta-v.atual),novos=v.vc?Math.ceil(falta/v.vc):0,sp=v.ch.reduce((a,x)=>a+(+x.p||0),0);
+  const rows=v.ch.map(x=>{const q=Math.round(novos*(+x.p||0)/100);return {n:x.n,q,cost:q*(+x.cac||0)}}),tot=rows.reduce((a,x)=>a+x.cost,0),res=tot*(+v.res||0)/100;
+  return `<div class="res"><div>Falta vender para clientes novos<b>${brl(falta)}</b></div><div>Clientes novos necessários<b>${nf(novos)}</b></div><div>Orçamento total no ano<b>${brl(tot+res)}</b></div><div>Por mês<b>${brl((tot+res)/12)}</b></div></div>
+  <table class="ct"><thead><tr><th>Canal</th><th>Clientes novos</th><th>Investimento no ano</th></tr></thead><tbody>${rows.map(x=>`<tr><td>${esc(x.n)}</td><td>${nf(x.q)}</td><td>${brl(x.cost)}</td></tr>`).join('')}<tr><td>Reserva para testes (${pct(+v.res||0)})</td><td></td><td>${brl(res)}</td></tr></tbody></table>
+  ${sp!==100?`<p class="bad">Atenção: a divisão entre os canais soma ${nf(sp)}%. Ajuste para somar 100%.</p>`:''}`}
+ if(c==='F5'){const sc=[['Bom',1+(+v.bom||0)/100],['Normal',1],['Ruim',1-(+v.ruim||0)/100]].map(([n,k])=>{const fat=v.cli*k*v.tk*v.dias,sobra=fat*(1-(+v.var||0)/100)-v.fixo;return {n,fat,sobra,cx:+v.caixa+sobra*12}});
+  const r=sc[2],meses=r.sobra<0?Math.floor(+v.caixa/(-r.sobra))+1:0;
+  return `<table class="ct"><thead><tr><th>Cenário</th><th>Faturamento por mês</th><th>Sobra por mês</th><th>Caixa em 12 meses</th></tr></thead><tbody>${sc.map(x=>`<tr><td><b>${x.n}</b></td><td>${brl(x.fat)}</td><td class="${x.sobra>=0?'good':'bad'}">${brl(x.sobra)}</td><td class="${x.cx>=0?'good':'bad'}">${brl(x.cx)}</td></tr>`).join('')}</tbody></table>
+  <p class="${r.sobra<0?'bad':'good'}"><b>${r.sobra<0?`No cenário ruim faltam ${brl(-r.sobra)} por mês e o caixa acaba no mês ${meses}. Defina agora o que cortar ou adiar se isso acontecer.`:`Mesmo no cenário ruim, sobram ${brl(r.sobra)} por mês. O negócio aguenta.`}</b></p>`}
+ if(c==='T3'){const st=v.st,top=+st[0]?.q||1;let worst=-1,wv=101;
+  const rows=st.map((x,i)=>{const r=i?((+st[i-1].q)?(+x.q)/(+st[i-1].q)*100:0):100;if(i>1&&r<wv){wv=r;worst=i}return {n:x.n,q:+x.q||0,r}});
+  const ganho=worst>0?Math.round((+st[worst-1].q)*Math.min(100,wv+10)/100)-(+st[worst].q):0;
+  return `<div class="fun">${rows.map((x,i)=>`<div class="fr ${i===worst?'hole':''}"><div class="fb" style="width:${Math.max(4,x.q/top*100)}%"></div><div class="fl"><b>${esc(x.n)}</b><span>${nf(x.q)} pessoas${i?` · ${pct(x.r)} da etapa anterior`:''}${i===worst?' · <b>maior furo</b>':''}</span></div></div>`).join('')}</div>
+  ${worst>0?`<p><b>Se você melhorar o maior furo em 10 pontos</b> (de ${pct(wv)} para ${pct(Math.min(100,wv+10))}), ganha cerca de <b>${nf(ganho)} pessoas a mais</b> nessa etapa por mês, sem gastar mais para atrair ninguém.</p>`:''}`}
+ return ''}
+function calcUI(c){const v=cv(c);let f='';
+ if(c==='F4')f=`<h3>Calculadora de orçamento</h3><p class="note">Troque os números de exemplo pelos da sua empresa. O custo por cliente de cada canal vem da ferramenta Unit Economics.</p><div class="cg">${cin(c,'meta',v.meta,'Meta de faturamento no ano (R$)')}${cin(c,'atual',v.atual,'Quanto os clientes atuais devem trazer (R$)')}${cin(c,'vc',v.vc,'Quanto um cliente novo deixa no ano (R$)')}${cin(c,'res',v.res,'Reserva para testes (%)')}</div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Canal</th><th>% dos clientes novos</th><th>Custo por cliente (R$)</th></tr></thead><tbody>${v.ch.map((x,i)=>`<tr><td><input data-calc="${c}" data-f="n" data-i="${i}" value="${esc(x.n)}" aria-label="Canal"></td><td><input data-calc="${c}" data-f="p" data-i="${i}" type="number" inputmode="decimal" value="${esc(x.p)}" aria-label="Percentual"></td><td><input data-calc="${c}" data-f="cac" data-i="${i}" type="number" inputmode="decimal" value="${esc(x.cac)}" aria-label="Custo por cliente"></td></tr>`).join('')}</tbody></table></div>`;
+ if(c==='F5')f=`<h3>Simulador de cenários</h3><p class="note">Troque os números de exemplo pelos da sua empresa. O cenário bom e o ruim mudam o número de clientes por dia.</p><div class="cg">${cin(c,'cli',v.cli,'Clientes por dia')}${cin(c,'tk',v.tk,'Quanto cada um gasta, em média (R$)')}${cin(c,'dias',v.dias,'Dias abertos por mês')}${cin(c,'fixo',v.fixo,'Custo fixo por mês (R$)')}${cin(c,'var',v.var,'Custo do produto (% da venda)')}${cin(c,'caixa',v.caixa,'Dinheiro em caixa hoje (R$)')}${cin(c,'bom',v.bom,'Cenário bom: clientes a mais (%)')}${cin(c,'ruim',v.ruim,'Cenário ruim: clientes a menos (%)')}</div>`;
+ if(c==='T3')f=`<h3>Funil de clientes</h3><p class="note">Escreva quantas pessoas passam por cada etapa num mês. Pode trocar o nome das etapas. Se não tiver o número exato, estime. A primeira passagem (ver a marca → entrar) é naturalmente baixa, por isso o maior furo é procurado a partir da segunda.</p><div class="cg">${v.st.map((x,i)=>`<label class="cf"><input data-calc="${c}" data-f="n" data-i="${i}" value="${esc(x.n)}" aria-label="Etapa ${i+1}"><input data-calc="${c}" data-f="q" data-i="${i}" type="number" inputmode="numeric" value="${esc(x.q)}" aria-label="Pessoas na etapa ${i+1}"></label>`).join('')}</div>`;
+ return f+`<div id="cres-${c}">${calcRes(c)}</div><button class="lnk" data-creset="${c}">Voltar aos números de exemplo</button>`}
+function tool(m){
+ if(CDEF[m.c])return calcUI(m.c);
+ if(m.c==='F1')return `<h3>Calculadora por canal</h3><p class="note">Troque os números de exemplo pelos da sua empresa.</p><div class="scroll"><table class="stack"><thead><tr><th>Canal</th><th>Gasto/mês (R$)</th><th>Clientes novos/mês</th><th>Ticket (R$)</th><th>Compras/ano</th><th>Margem %</th><th>Cancelamento ao ano %</th></tr></thead><tbody>${S.ue.map((r,i)=>`<tr>${['n','g','c','t','k','m','x'].map(f=>`<td><input id="ue-${i}-${f}" data-ue="${i}" data-f="${f}" ${f==='n'?'':'type="number" inputmode="decimal"'} value="${esc(r[f])}" aria-label="${f}"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <div id="ueres">${ueRes()}</div><p class="note">Referência de mercado: o cliente deve deixar pelo menos 3 vezes o que custou para conquistá-lo, e o investimento deve voltar em menos de 12 meses (David Skok).</p>`;
+ if(m.c==='X1')return `<h3>Placar do trimestre</h3><p class="note">Troque as metas de exemplo pelas suas.</p><div class="scroll"><table class="stack"><thead><tr><th>Objetivo</th><th>Resultado-chave</th><th>Dono</th><th>Inicial</th><th>Meta</th><th>Atual</th><th>Progresso</th></tr></thead><tbody>${S.okr.map((k,i)=>`<tr><td>${esc(k.o)}</td><td>${esc(k.k)}</td><td>${esc(k.d)}</td><td>${k.i}</td><td>${k.me}</td><td><input id="okr-${i}" data-okr="${i}" type="number" inputmode="decimal" value="${esc(k.a)}" aria-label="Valor atual" style="max-width:100px"></td><td id="okrp-${i}">${okrCell(k)}</td></tr>`).join('')}</tbody></table></div><p class="note">Progresso = (atual − inicial) ÷ (meta − inicial). Chegar a 70% já é um bom resultado (John Doerr).</p>`;
+ return '';
+}
+function okrCell(k){const p=okrP(k);const c=p>=.7?'good':p>=.4?'mid':'bad';return `<div class="bar" style="background:var(--line)"><b style="width:${p*100}%"></b></div><span class="${c}">${Math.round(p*100)}% · ${p>=.7?'No caminho':p>=.4?'Atenção':'Em risco'}</span>`}
+function ueRes(){return S.ue.map(r=>{const u=ueCalc(r);return `<h3 style="margin-top:16px">${esc(r.n)}</h3><div class="res"><div>Custo por cliente (CAC)<b>${brl(u.cac)}</b></div><div>Lucro que ele deixa (LTV)<b>${brl(u.ltv)}</b></div><div>LTV/CAC<b class="${u.rat>=3?'good':'bad'}">${u.rat.toFixed(1).replace('.',',')}x</b></div><div>Volta em<b class="${u.pb<=12?'good':'bad'}">${u.pb.toFixed(1).replace('.',',')} meses</b></div></div>`}).join('')}
+function assistente(){
+ return `<section class="band"><div class="wrap two"><div>
+  <h1>Assistente IA</h1><p>Tire dúvidas sobre qualquer ferramenta, peça um exemplo do seu ramo ou ajuda para preencher um passo. Ele conhece o perfil de ${esc(S.co)} e o que você já fez.</p>
+  <div class="chips">${['Por onde eu começo?','Explique Jobs to Be Done com um exemplo do meu ramo','Como sei se estou gastando demais em anúncio?','Como fazer o cliente voltar?'].map(q=>`<button data-q="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+  <div class="chat" id="chat" aria-live="polite">${S.chat.map(x=>`<div class="msg ${x.role==='user'?'u':'a'}">${esc(x.content)}</div>`).join('')||'<p class="note">Nenhuma conversa ainda.</p>'}</div>
+  <form id="cf" class="row" style="margin-top:12px;flex-wrap:nowrap"><input id="cin" placeholder="Escreva sua pergunta" autocomplete="off"><button class="pri">Enviar</button></form>
+  ${S.chat.length?'<button id="clr" style="margin-top:8px">Limpar conversa</button>':''}
+ </div>
+ <aside class="card"><h3>Como o assistente ajuda</h3><p style="font-size:15px">Ele explica, dá exemplos e organiza. Quem decide é você.</p><ul class="steps"><li>Explica cada passo com exemplos do seu ramo</li><li>Monta o resultado final de cada ferramenta a partir das suas respostas</li><li>Resume entrevistas com clientes</li><li>Na versão final: lê os dados do Instagram, do Google e do seu sistema de vendas</li></ul><p class="note" style="margin-top:12px">Pedidos ao assistente este mês: <b>${LIM-aiLeft()} de ${LIM}</b>. Cada "Me explique este passo", "Montar o resultado final" ou pergunta no chat conta um pedido.</p></aside>
+ </div></section>`}
+const ctx=()=>`Empresa: ${S.co}. Ramo e cidade: ${S.setor||'não informado'}. Ferramentas concluídas: ${M.filter(m=>S.done[m.c]).map(m=>m.n).join(', ')||'nenhuma'}. Metodologia Trato Techs: trilha de 12 meses, Diagnóstico → Estratégia → Plano tático → Execução → Medição, com camada financeira. O usuário é dono de um pequeno negócio e não entende de marketing: use linguagem muito simples, frases curtas, exemplos do dia a dia, sem jargão (se usar um termo técnico, explique). Responda em português do Brasil, sem inventar dados da empresa; quando faltar informação, diga o que a pessoa deve levantar e como.`;
+let sample=null;
+const sp=window.claude?.use?.('sample');if(sp)sp.then(s=>{sample=s}).catch(()=>{});
+const aiErr=e=>e?.code==='not_granted'?'A IA não foi autorizada nesta visualização.':e?.code==='rate_limited'?'Muitos pedidos seguidos. Tente de novo em alguns minutos.':'Não foi possível falar com a IA agora.';
+const LIM=300;const curM=()=>new Date().toISOString().slice(0,7);
+function aiLeft(){if(!S.ai||S.ai.m!==curM())S.ai={m:curM(),n:0};return LIM-S.ai.n}
+const limMsg=`Você usou os ${LIM} pedidos ao assistente deste mês. O limite volta no dia 1º do mês que vem. Enquanto isso, os passos, os exemplos e tudo o que você já preencheu continuam abertos.`;
+function useAI(){if(aiLeft()<=0)return false;S.ai.n++;save();return true}
+const noAI='Nesta versão de teste o assistente de IA está desligado. Na versão final ele responde aqui, com exemplos do seu ramo.';
+async function aiRun(out,btn,prompt,done){if(!sample){out.textContent=noAI;return}if(!useAI()){out.textContent=limMsg;return}btn.disabled=true;out.textContent='Pensando…';try{const r=await sample(prompt,{onText:({text})=>{out.textContent=text},cache:false});done&&r?.text&&done(r.text)}catch(e){out.textContent=aiErr(e)}btn.disabled=false}
+function aiDraft(c,btn){const m=byC[c],sn=S.sn[c]||[];aiRun(document.getElementById('aiout'),btn,`${ctx()}\n\nFerramenta: ${m.n}. ${m.d}\nResultado esperado: ${m.e}\nRespostas da pessoa em cada passo:\n${m.s.map((s,i)=>`${i+1}. ${s}: ${sn[i]||'(em branco)'}`).join('\n')}\n\nOrganize as respostas no resultado final, em tópicos curtos, sem markdown pesado (sem # nem tabelas). Marque como "a confirmar" o que for suposição. Se algum passo estiver em branco, diga o que falta. Termine com "Próximo passo:" e uma ação concreta para esta semana.`,txt=>{S.ai_res=S.ai_res||{};S.ai_res[c]=txt;save()})}
+function aiHelp(c,i,btn){const m=byC[c];aiRun(document.getElementById(`help-${c}-${i}`),btn,`${ctx()}\n\nFerramenta: ${m.n}. ${m.d}\nPasso ${i+1} de ${m.s.length}: ${m.s[i]}\n\nExplique como fazer este passo, como se fosse para alguém que nunca estudou marketing: 1) o que fazer, em 2 ou 3 frases; 2) um exemplo para o ramo da empresa; 3) o que escrever no campo "Sua resposta", com um modelo de frase para completar. No máximo 12 linhas, sem markdown pesado.`)}
+async function ask(q){
+ if(!q.trim())return;
+ S.chat.push({role:'user',content:q});save();render();
+ const ch=document.getElementById('chat');const el=document.createElement('div');el.className='msg a';el.textContent='Pensando…';ch.appendChild(el);
+ if(!sample){el.textContent=noAI;return}
+ if(!useAI()){el.textContent=limMsg;return}
+ const msgs=S.chat.slice(-10).map((x,i)=>i===0?{role:x.role,content:`${ctx()}\n\n${x.content}`}:x);
+ if(msgs[0].role!=='user')msgs.shift();
+ try{const r=await sample(msgs,{onText:({text})=>{el.textContent=text},cache:false});S.chat.push({role:'assistant',content:r.text});save()}
+ catch(e){el.textContent=aiErr(e);S.chat.pop();save()}}
+function render(){
+ const h=(location.hash||'#inicio').slice(1);let html,nav='inicio';
+ if(h.startsWith('modulo-')){html=modulo(h.slice(7));nav='trilha'}
+ else if(h.startsWith('trilha')){html=trilha(h);nav='trilha'}
+ else if(h==='planos'){html=planos();nav='planos'}
+ else if(h==='exemplos'||h.startsWith('exemplos-')){html=exemplos(h);nav='exemplos'}
+ else if(h==='assistente'){html=assistente();nav='assistente'}
+ else html=inicio();
+ app.innerHTML=html;
+ document.querySelectorAll('nav a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+nav?'page':'false'));
+}
+let lastH='';
+let hist=[],backing=false;
+function route(){const h=location.hash;if(!backing&&lastH!==''&&lastH!==h)hist.push(lastH);backing=false;if(hist.length>50)hist.shift();const bk=document.getElementById('bk');render();const b=s=>s.split('-')[0];if(b(h)!==b(lastH))window.scrollTo(0,0);else{const pn=document.querySelector('.pane');if(pn&&pn.getBoundingClientRect().top<0)pn.scrollIntoView()}lastH=h}
+addEventListener('hashchange',route);
+document.getElementById('bk')?.addEventListener('click',()=>{if(!hist.length&&(location.hash===''||location.hash==='#inicio')){toast('Você já está na página inicial.');return}backing=true;const h=location.hash.slice(1),up=h.startsWith('modulo-')?'#trilha-'+(mesOf(h.slice(7).toUpperCase())||1):/^exemplos-/.test(h)?'#exemplos':'#inicio';location.hash=hist.pop()||up});
+app.addEventListener('click',e=>{
+ const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.go){location.hash=d.go}
+ else if(d.plan){S.plan=d.plan;S.mes=1;save();toast('Plano '+PL.find(x=>x.id===d.plan).n+' ativado'+(d.plan==='completo'?': tudo liberado':': mês 1 liberado'));location.hash='#trilha-1'}
+ else if(t.id==='nextm'){S.mes=Math.min(12,S.mes+1);save();toast('Mês '+S.mes+' liberado');location.hash='#trilha-'+S.mes}
+ else if(d.done){S.done[d.done]=!S.done[d.done];save();toast(S.done[d.done]?'Ferramenta concluída':'Ferramenta reaberta');render()}
+ else if(d.back){document.getElementById('bk').click()}
+ else if(d.pdf){pdfSave(d.pdf,+d.n,t)}
+ else if(d.creset){S.calc[d.creset]=structuredClone(CDEF[d.creset]);save();render()}
+ else if(d.stp){S.stp=S.stp||{};S.stp[d.stp]=+d.i;save();render();document.querySelector('.wz')?.scrollIntoView({block:'start'});if(+d.i>0&&+d.i<=byC[d.stp].s.length)toast(+d.i<byC[d.stp].s.length?'Passo salvo':'Resultado pronto')}
+ else if(d.fin){S.done[d.fin]=true;save();const nx=nextTool(d.fin);toast('Ferramenta concluída');location.hash=nx?(open_(nx.c)?'#modulo-'+nx.c.toLowerCase():'#trilha-'+mesOf(d.fin)):'#trilha'}
+ else if(d.ai){aiDraft(d.ai,t)}
+ else if(d.help){aiHelp(d.help,+d.i,t)}
+ else if(d.q){ask(d.q)}
+ else if(t.id==='wipe'){S=structuredClone(DEF);save();toast('Tudo apagado. O app voltou ao início.');location.hash='#inicio';render()}
+ else if(t.id==='clr'){S.chat=[];save();render()}
+});
+app.addEventListener('submit',e=>{e.preventDefault();const i=document.getElementById('cin');const q=i.value;i.value='';ask(q)});
+app.addEventListener('input',e=>{
+ const t=e.target,d=t.dataset;
+ if(t.id==='pco'){S.co=t.value||'Minha empresa';save()}
+ else if(t.id==='pset'){S.setor=t.value;save()}
+ else if(d.sn){const a=S.sn[d.sn]||[];a[+d.i]=t.value;S.sn[d.sn]=a;save()}
+ else if(d.calc){const v=cv(d.calc);if(d.i!=null){const arr=v.ch||v.st;arr[+d.i][d.f]=d.f==='n'?t.value:(+t.value||0)}else v[d.f]=+t.value||0;save();document.getElementById('cres-'+d.calc).innerHTML=calcRes(d.calc)}
+ else if(d.ue){const r=S.ue[+d.ue];r[d.f]=d.f==='n'?t.value:(+t.value||0);save();document.getElementById('ueres').innerHTML=ueRes()}
+ else if(d.okr){const k=S.okr[+d.okr];k.a=+t.value||0;save();document.getElementById('okrp-'+d.okr).innerHTML=okrCell(k)}
+});
+route();
+}
+</script>
+</body>
+</html>
